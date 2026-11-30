@@ -1,0 +1,57 @@
+{
+  "dataset": "cf",
+  "models": [
+    "branch_full",
+    "plain_mlp",
+    "branch_no_force",
+    "force_mlp",
+    "constant_mean",
+    "constant_median"
+  ],
+  "labels": {
+    "branch_full": "Full",
+    "plain_mlp": "Plain MLP",
+    "branch_no_force": "No force",
+    "force_mlp": "Force only (MLP)",
+    "constant_mean": "Mean constant",
+    "constant_median": "Median constant"
+  },
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "comparisons": [
+    [
+      "plain_mlp",
+      "branch_full"
+    ],
+    [
+      "branch_no_force",
+      "branch_full"
+    ],
+    [
+      "force_mlp",
+      "branch_full"
+    ],
+    [
+      "constant_mean",
+      "branch_full"
+    ],
+    [
+      "constant_median",
+      "branch_full"
+    ]
+  ],
+  "reference_splits": "D:\\COURSE WORK\\MML\\project\\cf_progress_review\\experiments\\cpu\\20261130_154336_528252\\baseline\\runs\\cf\\full\\seed_2026\\fold_assignments.csv",
+  "plain_inner_splits_verified": true,
+  "matched_outer_splits": true,
+  "baseline_inner_splits_reverified": false,
+  "constants_recomputed": true,
+  "seed_aggregation": "mean_person_metrics",
+  "macro_aggregation": "equal_person",
+  "bootstrap_unit": "paired_person",
+  "gain": "baseline_minus_full",
+  "model_retraining": false,
+  "test_selection": false
+}
