@@ -1,0 +1,116 @@
+Fresh extracted-path validation; Python environment was installed independently before this check.
+pytest -q
+........................................................................ [ 56%]
+........................................................                 [100%]
+128 passed in 3.83s
+python -m src.run --config config/smoke.yaml --device cpu
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\run.py:57: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  index = pd.read_csv(cfg["index"], float_precision="round_trip")
+                 mode  n_tasks  n_acted  n_deferred  coverage      MAE     RMSE      bias  clean_act_rate  clean_defer_rate  fault_detection_rate  fault_defer_rate  unsafe_act_rate  n_unsafe_acts  n_repair_attempted  n_repair_verified  repair_success_rate  verified_repair_act_rate
+            gate_only    576.0     64.0       512.0  0.111111 0.475321 0.592241 -0.266939             1.0               0.0                   1.0             1.000              0.0            0.0                 0.0                0.0                  NaN                       NaN
+verified_cache_repair    576.0    384.0       192.0  0.666667 0.475321 0.592241 -0.266939             1.0               0.0                   1.0             0.375              0.0            0.0               448.0              320.0             0.714286                       1.0
+Elapsed: 4.681 s; peak RSS: 339.89 MiB
+Run directory: D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\experiments\smoke\20261130_155314_861535
+python -m src.evaluate --config config/cpu.yaml --device cpu
+Starting preprocess_cf
+Completed preprocess_cf
+Starting restore_results
+Completed restore_results
+Starting evaluate
+Completed evaluate
+Starting verify
+Completed verify
+Complete saved-weight reproduction: D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\experiments\cpu\20261130_155319_994783\baseline
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\replay_plain.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  return pd.read_csv(path, float_precision="round_trip")
+PASS seed=2026 fold=1
+PASS seed=2026 fold=2
+PASS seed=2026 fold=3
+PASS seed=2026 fold=4
+PASS seed=2026 fold=5
+PASS seed=2026 fold=6
+PASS seed=2026 fold=7
+PASS seed=2026 fold=8
+PASS seed=2026 fold=9
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\replay_plain.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  return pd.read_csv(path, float_precision="round_trip")
+PASS seed=2027 fold=1
+PASS seed=2027 fold=2
+PASS seed=2027 fold=3
+PASS seed=2027 fold=4
+PASS seed=2027 fold=5
+PASS seed=2027 fold=6
+PASS seed=2027 fold=7
+PASS seed=2027 fold=8
+PASS seed=2027 fold=9
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\replay_plain.py:26: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  return pd.read_csv(path, float_precision="round_trip")
+PASS seed=2028 fold=1
+PASS seed=2028 fold=2
+PASS seed=2028 fold=3
+PASS seed=2028 fold=4
+PASS seed=2028 fold=5
+PASS seed=2028 fold=6
+PASS seed=2028 fold=7
+PASS seed=2028 fold=8
+PASS seed=2028 fold=9
+PASS: 27/27 PlainMLP checkpoints; no training.
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\force_only\force_report.py:684: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:214.)
+  F = torch.as_tensor(
+D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\src\compare_plain.py:31: Pandas4Warning: The 'float_precision' argument is deprecated. Use the default float precision instead.
+  df = pd.read_csv(path, float_precision="round_trip")
+dataset           model  n_subjects  MAE_mean   MAE_SD  RMSE_mean  RMSE_SD  bias_mean  bias_SD      model_label
+     cf     branch_full           9  0.426293 0.014445   0.512245 0.030566  -0.007734 0.072387             Full
+     cf branch_no_force           9  0.516495 0.012253   0.549499 0.015269   0.007240 0.028741         No force
+     cf   constant_mean           9  0.528148 0.000000   0.552659 0.000000   0.000000 0.000000    Mean constant
+     cf constant_median           9  0.511111 0.000000   0.752773 0.000000   0.511111 0.000000  Median constant
+     cf       force_mlp           9  0.490094 0.000000   0.530109 0.000000   0.014431 0.000000 Force only (MLP)
+     cf       plain_mlp           9  0.505151 0.009946   0.547720 0.020204  -0.003357 0.042162        Plain MLP
+                 mode  n_tasks  n_acted  n_deferred  coverage      MAE     RMSE      bias  clean_act_rate  clean_defer_rate  fault_detection_rate  fault_defer_rate  unsafe_act_rate  n_unsafe_acts  n_repair_attempted  n_repair_verified  repair_success_rate  verified_repair_act_rate
+            gate_only  43740.0   4860.0     38880.0  0.111111 0.426293 0.513076 -0.007734             1.0               0.0                   1.0             1.000              0.0            0.0                 0.0                0.0                  NaN                       NaN
+verified_cache_repair  43740.0  29160.0     14580.0  0.666667 0.426293 0.513076 -0.007734             1.0               0.0                   1.0             0.375              0.0            0.0             34020.0            24300.0             0.714286                       1.0
+Elapsed: 60.061 s; peak RSS: 714.09 MiB
+Run directory: D:\COURSE WORK\MML\project\progress 解压检查 with spaces\CF_Progress_Review_Submission_2026-11-30\experiments\cpu\20261130_155319_994783
+python -m utilities.verification.validate --strict experiments/receipt.json
+VALIDATION PASSED
+PASS: all four course commands from an independently extracted path.

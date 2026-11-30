@@ -1,0 +1,51 @@
+{
+  "frozen_at_utc": "2026-11-30T19:36:39.5455851Z",
+  "scope": "Exploratory CF-only comparison; configuration frozen before this new baseline run",
+  "dataset": "cf",
+  "subjects": 9,
+  "samples": 1620,
+  "feature_sha256": "9fb6c5e14f2479c073df32ab3eb1ccaef2fa9d19174f6657e6f6b7a993424c87",
+  "inputs": [
+    "ACir",
+    "DCir",
+    "ACred",
+    "DCred",
+    "R",
+    "force"
+  ],
+  "architecture": [
+    6,
+    112,
+    112,
+    1
+  ],
+  "plain_parameters": 13553,
+  "full_parameters": 13556,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "tuning_seed": 2026,
+  "weight_decay_grid": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "outer": "leave-one-subject-out",
+  "inner": "three-fold GroupKFold",
+  "early_stopping": "mean subject RMSE from epoch31, patience25",
+  "grid_selection": "equal-subject MAE + RMSE",
+  "epochs_max": 240,
+  "optimizer": "AdamW",
+  "learning_rate": 0.003,
+  "dropout": 0.2,
+  "output_bounds": [
+    90,
+    100
+  ],
+  "optimizer_steps": "one per epoch 1-30; two per epoch31 onward",
+  "selection_uses_test_labels": false,
+  "all_results_will_be_reported": true
+}

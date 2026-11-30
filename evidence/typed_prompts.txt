@@ -1,0 +1,56 @@
+Typed prompt attempts; delivery notes in CODE_PROVENANCE.md. All 54 prompts were checked in the browser helper: English, <=200 characters, <=3 sentences.
+
+01 Write PlainMLP(Xtrain,ytrain), forward(X): 6-112-112-1, ReLU, dropout .2, output 90+10*sigmoid. Normalize from Xtrain; zero final weights and init bias from ytrain mean. Code only, no files.
+02 Add fit(X,y,s,tr,va,p,seed,epochs=None): balanced-subject Huber, AdamW, clip5, train-only scaling. Early stop on subject MAE, patience25, max240; return model,best_epoch. One code block, no files.
+03 Update fit: import PlainMLP from plain_model and decay all parameters. Use one update per epoch through30, then two; keep the same Huber and early stopping. Return complete code in one block.
+04 Code run_plain.py --npz --out: reuse branch_run splits via repro_common.configure_imports. Tune wd=[.0001,.001,.01,.1] at seed2026; fixed refits2027/28. Save weights and held-out CSV using fit.
+05 Match the full model: select mean subject RMSE from epoch31, patience25. Keep the step schedule and return complete plain_fit.py in one code block, not a file.
+06 Return complete run_plain.py in ONE code block. Select by mean-subject MAE+RMSE across all inner subjects; round median best epoch half up, reuse exact branch_run splits, four trials and three seeds.
+07 Fix build_splits: data=(X,y,s,ids), raw=X[:,:5], F=X[:,5:6]. outer_splits(native) yields fold,tr,te; inner_splits(native,tr) yields k,tr,va, native=(raw,F,y,s,ids). Return one function.
+08 Rewrite run_plain.py under200 lines, one code block. Keep corrected split APIs, subject MAE+RMSE selection, four trials, all seeds, weights, selected_params, assignments and train/test CSVs.
+09 Code decision.py: record has x[5], force, source_hash, model_hash and id; policy has hash and force bounds. Independent input/model checks must fail closed; add decide and verified repair. One block.
+10 Update check_input to require x[0],x[1],x[2],x[3],x[4]>0, keeping all current provenance and force checks. Return just this function in one block.
+11 Write compare_plain.py --baseline --plain --out, one block. Read baseline evaluation CSVs, drop constants, add plain train/test and metadata; reuse force_report.build_reports for six models and plots.
+12 Make compare_plain.py under150 lines, one block. Check splits against baseline.parent/runs/cf/full/seed_2026/fold_assignments.csv, then keep six-model metrics, bootstrap and plots.
+13 Write replay_plain.py --npz --source --out, one block, <120 lines. Restore all27 PlainMLP checkpoints, verify train-only buffers, row IDs and saved predictions; recreate train/test and metadata CSVs.
+14 Code open_fold(npz,pt,seed,fold,sha): verify pt hash, then restore(ckpt,data,"cf","full",seed,fold,tr,te) from model_runtime. Use branch_run.outer_splits(data); return data,model,tr,te. One block.
+15 Fix open_fold: call repro_common.configure_imports first, load data via model_runtime.load_data, and require ckpt["npz_sha256"] equals the NPZ hash. Return the full function in one block.
+16 Code make_context(npz,pt,seed,fold,sha): records with x,force,id,source_hash,model_hash; train-only force bounds; trusted verifiers; predict(record) using the real model; targets separate. One block.
+17 model_runtime.load_data takes only a path. Correct open_fold to use load_data(npz); keep the verified-byte loading and both hash checks. Return one code block.
+18 Write review_gate.run_gate(npz,index,seeds,folds,limit,out), one block, <180 lines. Use make_context; save task/policy metrics, act/defer traces, six fault injections and verified-cache repair.
+19 Import make_context from record_runtime. Add force_dropout and checker_exception faults, using a raising verifier for the latter. Return the full module in one block.
+20 Write measure(fn) in measure.py, one block. Use psutil to restrict four CPU slots, sample process-tree RSS every50ms, and return the result plus elapsed time, peak memory and CPU-only metadata.
+21 Keep four CPU affinity slots but set Torch and BLAS threads to one for frozen replay. Start timing and RSS sampling before Torch import so setup is included. Return complete measure.py in one block.
+22 Code src/run.py --config --device cpu. JSON keys: npz,index,seeds,folds,limit,out; preprocess CF via src/preprocess.py, resolve paths, measure run_gate in a fresh dir, save compute.json. One block.
+23 Give JSON-in-YAML smoke and cpu configs for run.py. Use prepared/cf_features.npz, config/model_index.csv; smoke seed2026 fold1 limit64, cpu all3 seeds and9 folds without limit. Use relative paths.
+24 Fix run.py: add ROOT/src to sys.path before imports, resolve every file path at ROOT, allow missing NPZ, and put out in a fresh timestamped subfolder. Return the full module in one block.
+25 Use subprocess for src/preprocess.py --dataset cf --out npz.parent; no preprocess_cf API exists. Create the run dir, pass out/"gate" to run_gate, and return complete run.py in one block.
+26 Give JSON smoke/cpu configs: npz prepared/cf_features.npz, index config/model_index.csv, out experiments/smoke or cpu. Smoke seed2026 fold1 limit64; CPU all3 seeds,9 folds,limit null.
+27 Write one Python code block for src/evaluate.py: if --config is present run src.run.main(); otherwise invoke evaluate_baseline.py with unchanged args via subprocess. Support -m and direct execution.
+28 run_main returns a tuple, not an exit code; fix that. Also generate config CPU execution via same runner, with two optional subprocess steps: replay baseline then compare_plain using artifacts/plain.
+29 Return only the fixed evaluate.py wrapper. Call run_main(), then return 0; do not pass its tuple to sys.exit.
+30 Write run_science(root,out,npz) using subprocess for reproduce_results.py, src/replay_plain.py and src/compare_plain.py. Plain source is artifacts/plain; baseline outputs out/baseline. One code block.
+31 Fix: reproduce --dataset cf --out out/baseline; replay --npz npz --source plain --out out/plain_replay; compare --baseline out/baseline/evaluation --plain plain --out out/comparison. No pre-mkdir.
+32 Write build_receipt(out,root) reading compute.json and gate/*.csv in out. Hash files, record observational/deferred claims, risk, obligations, policy, faults, and summaries; save out/receipt.json.
+33 Write build_receipt(out,root) reading compute.json and gate/*.csv in out. Hash files, record observational/deferred claims, risk, obligations, policy, faults, and summaries; save out/receipt.json.
+34 Patch src/run.py: execute(cfg) calls run_science(ROOT,cfg["out"],cfg["npz"]) if cfg.get("comparison"); after compute.json call build_receipt(cfg["out"],ROOT). Return exact imports and inserts only.
+35 Write pytest for src.decision.decide(record,policy,verify_source,verify_model,verify_policy): fail closed on exceptions, missing force, bad hashes; require all checks. x has five positive values.
+36 Fix fixtures: record has id,x,force,source_hash,model_hash only; policy has hash and force_bounds=[0,2]. Result keys decision=accept/defer,checks={input,model,policy},failed_checks. Return full tests.
+37 Trace columns: action,prediction,fault,repair_verified,final_input_ok,final_model_ok,final_policy_ok. Never embed CSV rows; derive counts and validate act implies all checks and finite output 90..100.
+38 Test verified_repair(record,policy,repair,verify_source,verify_model,verify_policy,verify_repair): one attempt; preserve id/model_hash; recheck input; failed model/policy blocks repair.
+39 Use project-root-relative evidence paths and run_dir; no absolute root/out. Schema cf-progress/1.0; require deferred prediction empty and faulty act only after verified repair. Return complete code.
+40 Repair returns before/after decisions,record,repair_attempted,repair_verified; no top-level decision. Fix tests; input verifier repeats, so check candidate content rather than call sequence.
+41 Validate only gate/act_defer_traces.csv; other CSVs lack trace columns. Clean fault marker is clean. Hash config, NPZ and indexed checkpoints too; return compact full code and no row embedding.
+42 In compute.update, store project_root="." and config_path,npz_path,index_path,output_base,output_path,gate_output_path relative to ROOT. Return replacement path fields only.
+43 Add pytest for src.record_runtime.open_fold(npz,pt,seed,fold,sha): invalid checkpoint bytes plus wrong SHA must raise before torch.load, using monkeypatch; no private data dependency.
+44 Index uses seed,Fold,model_path,sha256; compute uses config_path,npz_path,index_path. Hash selected checkpoints only; add write=True, with write=False returning without writes. Return full code.
+45 Use cfg["out_base"], not output_base, and return a dict literal for compute.update. Include only the seven path fields.
+46 Add claim_type and risk_tier: observational=low research risk; deferred=high. Return only the insertion before receipt is constructed.
+47 Write utilities/verification/validate.py --strict path; recompute build_receipt(write=False), compare except created_at, reject faults or unexercised status; enforce 4 CPU slots, 16GB, 2h and no CUDA.
+48 After build_receipt(cfg["out"],ROOT), copy receipt.json and compute.json to ROOT/experiments using shutil.copy2. Return import and inserts; keep per-run files.
+49 Test src.review_gate.evaluate(record,ctx,allow_repair,fault="clean"): bad input never calls ctx["predict"]; NaN or outside90..100 output defers; checker_exception stays deferred even with repair.
+50 Use peak_rss_bytes,cuda_initialized,cpu_only,torch_num_threads; keep other compute keys. Require injected faults; accept observational_only but reject failed/unexercised. Return full code.
+51 evaluate returns action="act"/"defer", prediction=None on rejection, final_decision="accept"/"defer"; no decision key. Fix tests and return full block.
+52 Canonical experiments/receipt.json copies a run receipt; resolve out from saved["run_dir"] under root, not path.parent. Reject escaping paths; return full validate() only.
+53 For output failure, final_decision stays accept after admission; action is defer. Fix assert_deferred to check only action and prediction. Return the helper only.
+54 Write pytest: copy a real receipt inside ROOT/experiments, alter summaries.gate.act then assert validate(path,strict=True) fails; also reject run_dir="../escape". Skip if receipt is absent.
