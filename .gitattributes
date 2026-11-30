@@ -1,0 +1,2 @@
+# Frozen-source hashes require byte-preserving checkouts on Windows and Linux.
+* -text
