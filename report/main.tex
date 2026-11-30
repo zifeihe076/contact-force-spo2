@@ -1,0 +1,109 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,amsmath,enumitem,xcolor,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\newcommand{\spo}{\mathrm{SpO}_2}
+\begin{document}
+\begin{center}
+{\Large\bfseries Physics-Guided Contact-Force Compensation\\for Reflectance Pulse Oximetry}\par
+\vspace{4pt}
+Zifei He\\Department of Electrical and Computer Engineering, Rutgers University\\
+ECE 532 --- Project Progress Review --- November 30, 2026
+\end{center}
+\noindent\textbf{Repository:} \url{https://github.com/zifeihe076/contact-force-spo2}
+
+\section{Research question and completed implementation}
+Reflectance pulse oximetry estimates oxygen saturation from the relative pulsatile absorption of red and infrared light. A common intermediate quantity is
+\[
+R=\frac{AC_{\rm red}/DC_{\rm red}}{AC_{\rm IR}/DC_{\rm IR}}.
+\]
+Contact force can change the optical coupling and vascular response, affecting both AC and DC and therefore the inferred saturation \cite{teng,nitzan}. The current question is whether a compact, physics-guided use of measured force reduces held-out-subject prediction error and error drift across force levels, beyond simply adding force to an ordinary neural network.
+
+\textbf{Scope and data.} This progress review uses only the self-collected CF-controlled dataset: nine subjects, 1,620 five-second windows (180 per subject), paired red/infrared PPG at 250 Hz, measured force, and reference saturation. Data access and permission for course use are confirmed. Reference values span only 95--97\%; this is primarily a compensation study under near-stable saturation. WF-PPG is outside the present evaluation scope.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{images/model_framework.png}
+\par\small Figure 1. Implemented framework. Force enters both correction and residual branches.
+\end{center}
+
+\textbf{Actual model and preprocessing.} Each supplied 1,250-point window is filtered independently with the frozen fourth-order 0.5--5 Hz Butterworth implementation. DC is the unfiltered mean; AC is the mean peak-to-trough difference, with the original range fallback. No new sample screening or concatenated filtering is used. The five inputs are $[AC_{\rm IR},DC_{\rm IR},AC_{\rm red},DC_{\rm red},R]$, accompanied by force $F$. The model learns $R_c=R+g(R,F)$, maps it through a bounded decreasing sigmoid calibration, and adds a learned residual bounded to $\pm2$ percentage points (pp). Final output is clipped to 90--100\%. Auxiliary supervision of the physical branch and residual regularization are retained. The decreasing calibration head does not establish that learned $R_c$ is a true physiological ratio.
+
+\textbf{Completed work.} The original architecture, training settings and 33 frozen core source files are unchanged. In a newly installed Python 3.11 environment, raw-data preprocessing, restoration of all 81 existing CF checkpoints, evaluation and plotting passed. A new direct-fusion MLP was trained and its 27 checkpoints were independently replayed. Its inputs and saved outer/inner partitions were checked against the original study. The deterministic source-based preprocessing used here differs from a historical cached feature export; the recorded full-model MAE changes from 0.4306 to 0.4263 pp. All current comparisons use the same rebuilt features.
+
+\textbf{Small-sample protocol.} The outer test split leaves out one subject; inner tuning uses three subject-separated folds. Normalization uses training rows only. Both the full and direct-fusion models receive four candidate configurations, at most 240 epochs, early stopping with patience 25, dropout, weight decay, subject-balanced Huber training and gradient clipping. Selection uses inner subject-level MAE+RMSE; stopping uses subject-level RMSE. Seed 2026 selects the configuration and refit duration, then seeds 2027--2028 reuse them. The direct-fusion grid varies weight decay; the full grid varies the existing training strategies. Equal search budgets do not imply identical candidate families or actual optimizer-step counts.
+
+\newpage
+\section{Preliminary results and interpretation}
+Table 1 reports held-out predictions over all 1,620 windows; these scientific results are not conditioned on the operational gate. Metrics are computed within subject and seed, averaged across seeds within subject, then across the nine subjects. Force drift is the range of signed mean error across the original 0.2 N force bins. All errors are in pp.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & MAE & RMSE & Bias range & Worst-bin MAE\\
+\midrule
+\textbf{Full physics-guided model} & \textbf{0.4263} & \textbf{0.5122} & \textbf{0.4922} & 0.9551\\
+Direct-fusion PPG+force MLP & 0.5052 & 0.5477 & 0.9091 & 0.9139\\
+PPG only (force fixed to training mean) & 0.5165 & 0.5495 & 0.8963 & 0.9279\\
+Force-only standalone MLP & 0.4901 & 0.5301 & 0.8718 & 0.9289\\
+Training-mean constant & 0.5281 & 0.5527 & 0.8333 & 0.9185\\
+Training-median constant & 0.5111 & 0.7528 & 0.8333 & \textbf{0.8333}\\
+\bottomrule
+\end{tabular}
+\par Table 1. Current cohort results. Bold denotes the lowest value in each column.
+\end{center}
+
+\textbf{Added control for the physics-guided design.} The direct-fusion MLP uses the same six values as the full model, including $R$, and a 6--112--112--1 network with 13,553 trainable parameters versus 13,556 in the full model. It retains the same numerical output bounds but has no explicit $R$ correction, physical calibration branch or auxiliary physical loss. The comparison therefore tests the structured architecture/training package beyond the shared ratio feature, rather than removing all physical knowledge from the inputs. Its configuration was frozen before this new run; no test-based retuning followed.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{images/paired_gains.png}
+\par\small Figure 2. Baseline minus full-model error; positive values favor the full model. Paired 95\% intervals resample nine subjects 10,000 times after averaging seeds within subject.
+\end{center}
+
+Relative to direct fusion, the full model reduces MAE by 0.0789 pp (15.6\%; exploratory 95\% interval 0.0721--0.0847) and RMSE by 0.0355 pp (0.0230--0.0466). Its force-related bias range falls from 0.9091 to 0.4922 pp. The full model also improves mean error over force-only, PPG-only and constant predictions. However, its worst-bin MAE is higher than these baselines; compensation is not uniformly effective at every force level.
+
+\textbf{Supported conclusion and limits.} These results support improved average error and reduced force-related drift for the current physics-guided compensation package in this cohort. They do not isolate the contribution of each physical component, identify a population causal effect, validate hypoxemia, or establish clinical accuracy. The cohort has nine subjects and a narrow reference range; exported force--label profiles also match across subjects despite the author's confirmation that labels were independently acquired. Repeated earlier exploration and a common acquisition pattern limit the independence of this evaluation. Bootstrap intervals do not account for model-selection history, and seeds are not independent participants. Held-out-subject testing alone cannot resolve these limitations.
+
+\newpage
+\section{Evidence checks, decision policy and failure injection}
+The two sensing inputs are PPG and force. The action is release of a research estimate, not a clinical recommendation. Missing, unsupported or unverifiable evidence causes deferral. Two separately implemented checks are required: (i) input evidence must contain five positive finite features, a known record identity, authenticated source values and force within outer-training support; (ii) model evidence must match a trusted checkpoint hash, dataset hash, held-out partition and training-only normalization state. Policy integrity is also checked. Reference labels are used for offline error measurement, not admission or repair.
+
+The output invariant requires all checks to pass and an actual finite prediction within 90--100\%. One repair may restore authenticated cached input, preserve identity and rerun every check. Model mismatch, unknown identity and persistent checker exceptions remain deferred. Cache restoration cannot repair a genuinely faulty sensor.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Injected condition & Gate only & With verified cache repair\\
+\midrule
+Nonfinite or nonpositive feature & Defer & Restore source, recheck, then release\\
+Force outside support or missing & Defer & Restore source, recheck, then release\\
+Source-hash mismatch & Defer & Restore source, recheck, then release\\
+Model-hash mismatch & Defer & Defer\\
+Unknown record identity & Defer & Defer\\
+Persistent checker exception & Defer & Defer\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Full-range replay covers 4,860 clean record evaluations (1,620 windows $\times$ three seeds). Each has eight fault variants and two policies, yielding 87,480 tasks. All clean tasks are admitted; all injected faults are initially detected. Gate-only admits no faulty task. Repair verifies 24,300 of 34,020 attempts (71.4\%); 14,580 fault tasks remain deferred. No corrupted task is released without verified restoration. These rates measure evidence-policy behavior; they do not bound saturation error. In the tested clean conditions, unnecessary deferral is zero. Task-level conditional error in the trace is reported separately from Table 1's subject-macro metrics.
+
+\section{CPU feasibility, reproducibility and updated plan}
+\textbf{Measured runs.} In the isolated environment, smoke replay of 64 records plus faults took 4.95 s with 340.1 MiB sampled peak process-tree RSS. The full CPU path---raw preprocessing, replay of 108 checkpoints, six-model comparison, plotting and fault evaluation---took 65.98 s with 714.4 MiB. Runs used four logical CPU slots and one numerical thread with no CUDA initialization. RSS sampling every 50 ms includes setup and child processes, may miss brief peaks and can double-count shared pages. Retraining and final receipt serialization are excluded. The strict receipt validator and 128 tests passed.
+
+\textbf{Reproducibility appendix.} The archive includes raw CF windows, frozen source, weights, locked dependencies, commands, tables/figures, traces and receipts. The author has authorized public distribution of the CF payload and weights through the repository's progress-review release. Network is needed only to download materials and install dependencies. \texttt{config/smoke.yaml} provides bounded replay; \texttt{config/cpu.yaml} covers all subjects/seeds and the baseline comparison. Tests and a strict project receipt validator check fail-closed behavior and evidence integrity. This validator is a project extension, not a claim of compatibility with an unavailable official starter schema.
+
+\textbf{A1--A3 interfaces.} A1 representation/provenance concepts are extended with feature/dataset hashes; A2 obligations and action policy with release/defer and verified repair; A3 typed claims with bounded observational comparisons and deferred causal/clinical claims. Original assignment artifacts were unavailable; their consumption and calibrated confidence probabilities are not claimed.
+
+\textbf{Remaining milestones and fallback.} By December 11, isolate $R$ correction, residual and auxiliary-loss contributions with fixed subject partitions and prepare the poster. By December 15, complete the final report and reproducibility audit. The principal risks are small-sample selection bias, narrow saturation support and residual force-specific failures. If component-level evidence remains inconclusive, retain the current bounded empirical claim and report negative ablations. Frozen CPU replay remains the fallback; no GPU, paid API or additional dataset is required.
+
+\begin{thebibliography}{9}\small
+\bibitem{teng} X. F. Teng and Y. T. Zhang, ``The effect of contacting force on photoplethysmographic signals,'' \emph{Physiological Measurement}, 25(5), 1323--1335, 2004.
+\bibitem{nitzan} M. Nitzan, A. Romem and R. Koppel, ``Pulse oximetry: fundamentals and technology update,'' \emph{Medical Devices: Evidence and Research}, 7, 231--239, 2014.
+\end{thebibliography}
+\end{document}
