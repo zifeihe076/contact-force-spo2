@@ -1,5 +1,7 @@
 # Physics-guided contact-force correction for static SpO2 estimation
 
+> **Release upload pending:** Current source, report and aggregate results are published. The complete final ZIP has passed local validation but is not attached yet. The November 30 release is historical and does not reproduce the adopted final model.
+
 Zifei He, Department of Electrical and Computer Engineering, Rutgers University. ECE 532 final project, December 2026.
 
 **Current model:** 339 parameters, measured force enters optical-ratio correction only, and no output residual branch. This release supersedes the November 30 progress-review implementation. The historical release remains available, but its weights and scores describe a different model.
