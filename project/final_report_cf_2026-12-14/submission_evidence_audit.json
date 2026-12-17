@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "prediction_rows": 9720,
+  "subjects": 9,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "paired_test_coverage_verified": true,
+  "subject_MAE_improvements": 9,
+  "subject_RMSE_improvements": 7,
+  "force_levels_improved": 10,
+  "higher_force_MAE_reduction_percent": {
+    "2.0": 53.5,
+    "2.2": 64.4,
+    "2.4": 65.0
+  },
+  "replay_checkpoints_verified": 54,
+  "identical_rebuilt_plots": [
+    "cf_ablation.png",
+    "cf_accuracy.png",
+    "cf_error_cdf.png",
+    "cf_force_errors.png",
+    "cf_gate_decisions.png",
+    "cf_person_errors.png"
+  ],
+  "citations_resolve": 19,
+  "cross_references_resolve": true,
+  "scientific_source_hashes_unchanged": true,
+  "numerical_tolerance": 1e-12,
+  "no_training_or_feature_changes": true
+}

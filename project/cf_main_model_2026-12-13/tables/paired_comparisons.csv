@@ -1,0 +1,7 @@
+"dataset","family","baseline","candidate","baseline_condition","candidate_condition","metric","n_subjects","mean_gain","median_gain","ci_low","ci_high","n_improved","n_worsened","n_tied","n_boot","confidence","ci_excludes_zero"
+"cf","all_models","control/force_mlp","round3/full","natural","natural","MAE","9","0.067168649526889404","0.072124608454499195","0.057189880279465428","0.074491945920766592","9","0","0","10000","0.94999999999999996","True"
+"cf","all_models","control/force_mlp","round3/full","natural","natural","RMSE","9","-0.070415509367228707","-0.065866297135592111","-0.081114395938052614","-0.060301213607670857","0","9","0","10000","0.94999999999999996","True"
+"cf","all_models","control/full","round3/full","natural","natural","MAE","9","0.003367722983679686","-0.0029948248010704948","-0.0045981076328131887","0.012378416022054979","4","5","0","10000","0.94999999999999996","False"
+"cf","all_models","control/full","round3/full","natural","natural","RMSE","9","-0.088279649348870615","-0.09665141607097838","-0.10676646425095841","-0.069289773339256552","0","9","0","10000","0.94999999999999996","True"
+"cf","all_models","round3/full","round3/no_force","natural","natural","MAE","9","-0.090439291746037487","-0.10205058345088258","-0.10784700723341957","-0.066278042577421689","0","9","0","10000","0.94999999999999996","True"
+"cf","all_models","round3/full","round3/no_force","natural","natural","RMSE","9","-0.021144354268177575","-0.020126049188025297","-0.041259433796915851","-0.0042994762247339736","2","7","0","10000","0.94999999999999996","True"

@@ -1,0 +1,27 @@
+{
+  "selected_on": "2026-12-13",
+  "model_id": "round3/full",
+  "model_family": "MAE-aligned physical-only",
+  "parameters": 339,
+  "force_route": "R correction only",
+  "output_residual": false,
+  "data_scope": "CF-Controlled, static highly stable contact force",
+  "n_subjects": 9,
+  "n_windows": 1620,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "MAE": 0.4229253023249622,
+  "RMSE": 0.6005245256163151,
+  "selection": "User selected after exploratory comparison",
+  "reproduced_study": "../cf_physics_only_reproduction_2026-12-13/mae_aligned",
+  "configuration": "../cf_physics_only_reproduction_2026-12-13/config_mae_cf.json",
+  "table": "tables/four_model_comparison.csv",
+  "comparison": "COMPARISON.md",
+  "source_hashes": {
+    "selected": "ca25049b27d1b0fed684d6afd54588ce8b3f7d6ec8474915a4bea1ccb7a38938",
+    "features": "9fb6c5e14f2479c073df32ab3eb1ccaef2fa9d19174f6657e6f6b7a993424c87"
+  }
+}

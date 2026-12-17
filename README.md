@@ -1,74 +1,84 @@
-# CF-controlled contact-force compensation — progress review
+# Physics-guided contact-force correction for static SpO2 estimation
 
-ECE 532, Zifei He, Rutgers University. Current scope: **self-collected CF-controlled data only**. The previous WF-PPG reproduction archive is separate and unchanged.
+Zifei He, Department of Electrical and Computer Engineering, Rutgers University. ECE 532 final project, December 2026.
 
-The frozen Chapter 5 model is compared with compact force-only and PPG-only controls and a new capacity-matched direct-fusion PPG+force MLP. CPU replay includes evidence checks and a fail-closed release policy. This is a research prototype.
+**Current model:** 339 parameters, measured force enters optical-ratio correction only, and no output residual branch. This release supersedes the November 30 progress-review implementation. The historical release remains available, but its weights and scores describe a different model.
 
-## Results
+## Results and scope
 
-Nine subjects, 1,620 windows, leave-one-subject-out testing, subject-separated inner tuning, three seeds. Errors are percentage points, averaged within subject across seeds and then across subjects.
+Nine participants, 1,620 five-second windows, 15 controlled force levels from 0.2 to 3.0 N, nine outer leave-one-subject-out folds and three neural seeds. Metrics are computed per seed and participant, averaged over seeds within participant, then equally over participants. Predictions are not ensembled before scoring. Errors are SpO2 percentage points.
 
-| Model | MAE | RMSE | Force-bin bias range |
-|---|---:|---:|---:|
-| Full physics-guided | 0.4263 | 0.5122 | 0.4922 |
-| Direct-fusion PPG+force MLP | 0.5052 | 0.5477 | 0.9091 |
-| PPG only | 0.5165 | 0.5495 | 0.8963 |
-| Force-only MLP | 0.4901 | 0.5301 | 0.8718 |
-| Training-mean constant | 0.5281 | 0.5527 | 0.8333 |
-| Training-median constant | 0.5111 | 0.7528 | 0.8333 |
+| Method | MAE | RMSE |
+|---|---:|---:|
+| Proposed R correction | **0.4229** | 0.6005 |
+| Matched no-force architecture | 0.5134 | 0.6217 |
+| Force-only MLP | 0.4901 | 0.5301 |
+| Training-mean constant | 0.5281 | 0.5527 |
+| Training-median constant | 0.5111 | 0.7528 |
+| AC/DC SVR adaptation | 0.4963 | 0.5965 |
+| Optical-feature GPR adaptation | 0.5001 | 0.5395 |
+| FFT/RMS kNN adaptation | 0.5158 | 0.5517 |
+| DCT adaptation | 0.5218 | 0.5528 |
+| FCN adaptation | 0.5236 | 0.5525 |
 
-The new MLP has 13,553 parameters versus 13,556 in the full model, the same six inputs and numerical output bounds, and the same subject splits, four-candidate budget, maximum epochs and selection protocol. Candidate families and actual update counts differ. Full versus direct fusion reduces MAE by 0.0789 pp (exploratory subject-bootstrap 95% interval 0.0721–0.0847). This supports the current architecture/training package in this cohort, not each physical component or a population causal effect. **Worst force-bin MAE does not improve** (full 0.9551, direct fusion 0.9139).
+The proposed model lowers MAE by 17.6% versus matched no-force and 13.7% versus force-only MLP. All nine participants improve seed-averaged MAE against both controls. RMSE is not uniformly improved. The evidence concerns **static, highly stable controlled contact** with reference saturation concentrated at 95–97%. It does not establish dynamic-wear performance, physiological causal identification, or clinical accuracy. Optical methods are adaptations on this dataset, not scores quoted from their publications. The unconstrained R+F MLP and older residual model are not current report comparisons.
 
-## Access and setup
+## Download the complete reproduction package
 
-On November 30, 2026, the author explicitly confirmed the right to publish the self-collected CF data and weights. The source tree contains code, configuration, reports and aggregate results; the complete reproduction archive is distributed as an attachment to the [progress-review release](https://github.com/zifeihe076/contact-force-spo2/releases/tag/progress-review-2026-11-30). It includes the CF MAT export, prepared features, all 108 checkpoints and evaluation traces. The thesis and WF-PPG dataset are excluded.
+Download `Contact_Force_SpO2_Final_2026-12-17.zip` and its SHA-256 file from the [final-report release](https://github.com/zifeihe076/contact-force-spo2/releases/tag/final-report-2026-12-17). The ZIP contains all source, raw CF MAT data, prepared inputs, checkpoints, saved baseline artifacts, final report, plot inputs, tests, measured runs and deterministic fault/repair traces. Extract it and enter `Contact_Force_SpO2_Final_2026-12-17`.
 
-Download `CF_Progress_Review_2026-11-30.zip` from the release and extract it. Run the commands below **inside its `CF_Progress_Review_Submission_2026-11-30` folder**. Alternatively, copy the extracted folders `data`, `prepared`, `weights`, `reference`, `artifacts` and `experiments` into a source checkout, keeping their paths. Git alone does not download the large reproduction payload. The release also provides the report PDF and archive SHA-256 checksum.
+The Git source tree provides code, documentation, configurations, report and aggregate results. **Git clone alone does not include the large data/checkpoint/trace payload.** Run evaluation inside the complete ZIP, or overlay its contents on a source checkout. No thesis, WF-PPG data, offline wheelhouse or conversation evidence bundle is included.
 
-Windows x64 with Python 3.11 is the validated platform. Install dependencies once (network required):
+## Setup and the four course commands
+
+Windows x64 and Python 3.11 are the validated platform. Install locked dependencies once, then run from the package root. Network is required only for installation/download, not evaluation. No GPU or paid API is needed.
 
 ```powershell
 py -3.11 bootstrap.py
-.\.venv\Scripts\python.exe -m pip check
-```
-
-The lockfile includes CPU PyTorch, psutil and pytest. No GPU, paid API or network is used by evaluation after setup. Activate the environment or replace `python` below with `.\.venv\Scripts\python.exe`. Run from this folder:
-
-```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip check
 pytest -q
 python -m src.run --config config/smoke.yaml --device cpu
 python -m src.evaluate --config config/cpu.yaml --device cpu
 python -m utilities.verification.validate --strict experiments/receipt.json
 ```
 
-The `.yaml` configurations use the JSON subset of YAML. Relative paths resolve at the project root; each invocation creates a fresh timestamped folder. Scientific metrics include every original window and remain separate from gate-conditioned task metrics.
+Each invocation creates a fresh run folder. The CPU configuration replays all 54 proposed/matched-no-force checkpoints and 9,720 test predictions, verifies saved labels, splits, normalization and predictions, then runs the proposed model through clean input and eight injected faults in gate-only and authenticated-cache-repair modes. Receipt validation checks the selected checkpoint hashes and recorded policy invariants. `experiments/receipt.json` and `experiments/compute.json` always identify the latest completed run.
 
-## Rebuild and retrain
+The saved complete CPU evaluation took **18.98 seconds** and **507.09 MiB** sampled peak process-tree RSS on four CPU slots. It used cached features and saved weights. Raw preprocessing and optional retraining are separate. Timing depends on hardware. Tests passed **142 cases**, with one Windows symlink-permission skip.
 
-Saved-weight replay rebuilds features from the supplied MAT slices and checks predictions, partitions, training-only normalization and frozen source hashes:
-
-```powershell
-python reproduce_results.py --dataset cf --out experiments/manual_baseline
-python src/replay_plain.py --npz prepared/cf_features.npz --source artifacts/plain --out experiments/manual_plain_replay
-python src/compare_plain.py --baseline experiments/manual_baseline/evaluation --plain artifacts/plain --out experiments/manual_comparison
-```
-
-Choose new output paths. Plain replay does not copy weights; comparison reads `artifacts/plain` after replay verifies predictions.
-
-Optional training from scratch uses unchanged original settings:
+## Rebuild features from raw CF data
 
 ```powershell
-python pipeline.py --dataset cf --jobs 2 --out experiments/retrained_cf
-python src/run_plain.py --npz experiments/retrained_cf/prepared/cf_features.npz --out experiments/retrained_plain
-python src/compare_plain.py --baseline experiments/retrained_cf/evaluation --plain experiments/retrained_plain --out experiments/retrained_comparison
+python project/ppg_repro_lite/src/preprocess.py --dataset cf --out experiments/raw_rebuild
 ```
 
-Scientific replay is the bounded CPU baseline; its runtime excludes retraining. The 33 core files are checked by `protocol.json`. Historical CF AC/R caches could not be rebuilt bit-for-bit from the supplied source. Current deterministic preprocessing is used consistently; `results/legacy_result_comparison.csv` retains the audit.
+This rebuilds every original five-second segment without screening. Sampling is 250 Hz. A 0.5–5 Hz bandpass is applied within each segment, AC is peak-mean minus valley-mean with a peak-to-peak fallback, DC is the raw mean, and R is the ratio of normalized red/IR amplitudes. The rebuilt feature container was verified to match the adopted `project/repro_lite_full_validation/prepared/cf_features.npz` SHA-256 exactly. Historical pre-rebuild AC/R caches are retained only where needed as preprocessing references and are not substituted into the current model.
 
-## Evidence and limits
+## Optional unchanged training
 
-Input/source and checkpoint/dataset/split checks are independent. Release additionally requires a valid policy and finite output in 90–100%. Unsupported force, missing/corrupt input, mismatched identities or checker exceptions cause deferral. One repair may restore authenticated cached input and must pass all checks again. The offline source registry does not establish signal quality or recover a genuinely broken sensor.
+The graded CPU path uses verified replay, not retraining. To repeat the adopted nested training, use a fresh destination:
 
-Receipts distinguish observational comparisons from deferred physiological, causal, extrapolation and clinical claims. A1–A3 concepts are extended through representation hashes/provenance, obligations/action policy and typed bounded claims. Original student artifacts and an official starter schema were not supplied; their consumption/compatibility is not claimed. No calibrated confidence probability is invented.
+```powershell
+python -m src.retrain --config config/training.json --core project/force_core_optimization_2026-12-07/native_core.py --out experiments/retrained_current
+```
 
-Nine subjects, reference saturation of 95–97%, repeated exported force–label profiles and prior exploration limit generalization. Windows and seeds are not independent participants. Intervals are exploratory and do not correct for selection history. See `report/`, `results/`, `config/`, `evidence/` and the Chinese guide.
+The original runner retains 339 parameters, the four-candidate grid, participant-separated inner selection, seed-2026 tuning, fixed settings/epoch refits for seeds 2027/2028, SmoothL1 objective and optional normalized force-change penalty. No scientific implementation or tuning budget was changed for this release. The stored training reproduction previously matched the historical adopted-model predictions. This packaging validation reruns inference, not nested training.
+
+## Report, figures and optical baselines
+
+- Final PDF: `report/Physics-guided contact-force correction for static SpO2 estimation - Zifei He.pdf`.
+- LaTeX and all figure assets: `project/final_report_cf_2026-12-14/overleaf/`, main file `report.tex`.
+- Primary comparison tables: `results/accuracy.csv` and `results/controls.csv`.
+- Participant/force/CDF plot data: `results/` and `project/final_report_outline_cf_2026-12-14/figures/`.
+- Exact optical-adaptation source, trained models, predictions, split validators and settings: `project/cf_literature_comparison_2026-12-08/` and `project/cf_recent_methods_2026-12-08/`. Read `BASELINES.md` for portable commands and implementation differences.
+
+Some helper modules retain legacy names starting with `wf_`. They are shared Python model/feature utilities used by the CF code. Their names do not mean that WF-PPG data or results are part of this release. Original measured-study metadata is kept for provenance and may contain old workspace paths. The portable loader remaps these paths under the extracted root while enforcing the original hashes.
+
+## Verification, decisions and limitations
+
+Two independent executable checks verify input/source evidence and model identity, with a finite 90–100% output requirement. Failure causes deferral. Authenticated-cache restoration may recover known original evidence and must pass all checks again. It does not infer a genuinely missing measurement. The invariant is that every released value passed all final checks, and deferred cases contain no prediction.
+
+Fault traces separate policy behavior from scientific MAE/RMSE. Under missing force, all 4,860 gate-only attempts defer. Clean attempts all release. Verified restoration releases all missing-force attempts, while model-hash mismatch remains deferred. Attempts reuse 1,620 windows across three seeds and are not independent acquisitions.
+
+`evidence/`, the receipt, compute record, source manifests and `VALIDATION.md` identify measured executions. The small cohort, narrow saturation range, repeated exported force-label profiles and prior model exploration limit interpretation. Subject-separated validation does not remove force-correlated label structure. A1–A3 interface concepts are documented in `COURSE_INTERFACE.md`. This is an individual project, so a team contributions file is not applicable.

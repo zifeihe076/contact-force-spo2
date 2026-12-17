@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "different_extraction_directory": true,
+  "directory_contains_spaces": true,
+  "locked_existing_environment": "cf_progress_env",
+  "fresh_environment_installation": false,
+  "commands": [
+    {
+      "command": "python -m pytest -q",
+      "exit_code": 0,
+      "log": "evidence/independent_command_1.log"
+    },
+    {
+      "command": "python -m src.run --config config/smoke.yaml --device cpu",
+      "exit_code": 0,
+      "log": "evidence/independent_command_2.log"
+    },
+    {
+      "command": "python -m src.evaluate --config config/cpu.yaml --device cpu",
+      "exit_code": 0,
+      "log": "evidence/independent_command_3.log"
+    },
+    {
+      "command": "python -m utilities.verification.validate --strict experiments/receipt.json",
+      "exit_code": 0,
+      "log": "evidence/independent_command_4.log"
+    }
+  ]
+}

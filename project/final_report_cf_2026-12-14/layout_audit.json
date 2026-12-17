@@ -1,0 +1,33 @@
+{
+  "status": "pass",
+  "pdf": "D:\\COURSE WORK\\MML\\project\\final_report_cf_2026-12-14\\output\\pdf\\Physics-guided contact-force correction for static SpO2 estimation - Zifei He.pdf",
+  "pdf_sha256": "6a5795c2d61497a8a043653e17533be46cbbc9e5cca11852ca4d0ae0903351d0",
+  "total_pages": 6,
+  "body_page_limit": 6,
+  "figures": 9,
+  "tables": 1,
+  "published_references": 19,
+  "layout": [
+    "Continuous two-column text",
+    "Wide result plots and model diagram",
+    "PPG schematic immediately before Method",
+    "Acquisition photo beside dataset description",
+    "Force table adjacent to force-level analysis",
+    "Conclusion kept together",
+    "Ragged-right captions"
+  ],
+  "checks": [
+    "All pages visually reviewed",
+    "No observed text or figure overlap",
+    "Formula definitions and calibration signs reviewed",
+    "Citation metadata checked against published sources",
+    "All references and cross-references resolve",
+    "All six scientific plots exactly match regenerated frozen-source plots",
+    "All tabulated and quoted results checked against archived experiment records"
+  ],
+  "evidence_audit": "submission_evidence_audit.json",
+  "document_checks": "document_checks.json",
+  "experiments_changed": false,
+  "overleaf": "https://www.overleaf.com/project/6b206bc2fedf56a7b5c72635",
+  "compiler": "0 errors, 0 warnings, minor box-spacing information remains without visible clipping"
+}

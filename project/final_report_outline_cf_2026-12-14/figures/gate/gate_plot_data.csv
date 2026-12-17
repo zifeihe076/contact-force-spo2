@@ -1,0 +1,5 @@
+mode,fault,n_tasks,n_acted,n_deferred,label,n_released,release_rate,defer_rate
+gate_only,clean,4860,4860,0,Clean,4860,1.0,0.0
+gate_only,force_dropout,4860,0,4860,Missing Force,0,0.0,1.0
+verified_cache_repair,force_dropout,4860,4860,0,Verified Repair,4860,1.0,0.0
+verified_cache_repair,model_hash_mismatch,4860,0,4860,Model Mismatch,0,0.0,1.0

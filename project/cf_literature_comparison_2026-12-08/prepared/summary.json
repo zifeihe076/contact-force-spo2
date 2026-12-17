@@ -1,0 +1,34 @@
+{
+  "status": "pass",
+  "dataset": "cf",
+  "n_rows": 1620,
+  "n_subjects": 9,
+  "fs": 250.0,
+  "window_seconds": 5.0,
+  "n_valid": 1620,
+  "n_invalid": 0,
+  "row_subject_label_parity_verified": true,
+  "invalid_rows_preserved": true,
+  "per_window_filtering": true,
+  "continuous_recording_filtering": false,
+  "imputation": false,
+  "inputs": {
+    "npz": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_progress_review\\prepared\\cf_features.npz",
+      "sha256": "9fb6c5e14f2479c073df32ab3eb1ccaef2fa9d19174f6657e6f6b7a993424c87"
+    },
+    "extractor": {
+      "path": "D:\\COURSE WORK\\MML\\project\\wf_literature_comparison_2026-12-08\\lit_features.py",
+      "sha256": "b80ef94e36442b082e4740aabb227844f8bdb878285a0aa5d135ecf647e4e44c"
+    },
+    "preparer": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\prepare_cf.py",
+      "sha256": "a185f7289c925ace357a85d12187d6cff38b5cb610f9ce215535e70b30714d6f"
+    }
+  },
+  "outputs": {
+    "failure_summary.csv": "e311350b63a387f5ebe4480dc3f5634155a8d42ae0d4900891565d71b92a5dec",
+    "lit_features.csv": "93eeda93cae9f028d137895577bfcb15a7053ebfa9c00df0e1b944495c499d38",
+    "person_coverage.csv": "f94af9d6b126094a629835e2f2f97e78a01238f74e414d11d4a8d92a0ce22567"
+  }
+}

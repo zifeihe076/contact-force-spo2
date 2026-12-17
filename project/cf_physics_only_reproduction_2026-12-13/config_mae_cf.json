@@ -1,0 +1,14 @@
+{
+  "datasets": {
+    "cf": {
+      "dataset": "cf",
+      "trainer": "D:/COURSE WORK/MML/project/ppg_repro_lite/native/cf.py",
+      "npz": "D:/COURSE WORK/MML/project/repro_lite_full_validation/prepared/cf_features.npz",
+      "splits": "D:/COURSE WORK/MML/project/repro_lite_full_validation/runs/cf/full/seed_2026/fold_assignments.csv",
+      "bounds": [
+        90,
+        100
+      ]
+    }
+  }
+}

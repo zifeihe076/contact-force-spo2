@@ -8,5 +8,8 @@
   ],
   "index": "config/model_index.csv",
   "limit": 64,
-  "npz": "prepared/cf_features.npz"
+  "npz": "project/repro_lite_full_validation/prepared/cf_features.npz",
+  "comparison": true,
+  "study": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned",
+  "model_config": "project/cf_physics_only_reproduction_2026-12-13/config_mae_cf.json"
 }

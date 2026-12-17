@@ -1,0 +1,26 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+box/.style={draw=navy!65,fill=white,rounded corners=2pt,align=center,font=\scriptsize,minimum height=1.4cm,text width=3.0cm,inner sep=4pt},
+arr/.style={-{Stealth[length=2.7mm]},draw=navy,line width=1pt}]
+\node[box] (p) at (0,0) {Red + IR PPG\\5 s, 250 Hz};
+\node[box] (ac) at (3.75,0) {AC: peak--valley\\0.5--5 Hz\\DC: raw mean};
+\node[box] (r) at (7.5,0) {Ratio of ratios\\$R=\dfrac{q_{\rm red}}{q_{\rm IR}+\varepsilon}$};
+\node[box] (check) at (11.25,0) {Input validity\\Model integrity};
+\node[box,fill=blue!7] (f) at (15,0) {Contact force\\$F$ (N)};
+\node[box,fill=blue!7] (mlp) at (11.25,-2.4) {Standardize $R,F$\\MLP 2-16-16-1\\ReLU $\rightarrow\Delta R$};
+\node[box,fill=blue!7] (rc) at (7.5,-2.4) {Corrected ratio\\$R_c=R+\Delta R$};
+\node[box,fill=teal!6] (s) at (3.75,-2.4) {Calibration\\$90+10\sigma(z)$\\$z=-(aR_c+b)$\\$a>0$};
+\node[box,fill=teal!6] (decision) at (0,-2.4) {Finite 90--100\%?\\Checks pass?\\Release / Defer};
+\draw[arr] (p)--(ac);\draw[arr] (ac)--(r);\draw[arr] (r)--(check);
+\draw[arr] (f)--(check);\draw[arr] (check)--(mlp);
+\draw[arr] (mlp)--(rc);\draw[arr] (rc)--(s);\draw[arr] (s)--(decision);
+\draw[arr] (r)--node[right,font=\scriptsize]{raw $R$}(rc);
+\end{tikzpicture}}
+\captionof{figure}{Prediction pathway: top row left to right, then bottom row right to left. Force enters only $R$ correction. Checks govern release. The 339-parameter model has no output residual.}
+\label{fig:model}
+\end{minipage}
+\end{center}
+

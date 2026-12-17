@@ -1,0 +1,116 @@
+{
+  "local_date": "2026-12-08",
+  "source": "Chrome ChatGPT coding conversation",
+  "url": "https://chatgpt.com/c/6b0c6f3a-c15c-83ea-b289-02bb4d6ed4a6",
+  "prompts": [
+    {
+      "index": 1,
+      "characters": 191,
+      "text": "Write recent_data.py load(path) for CF NPZ red_segments,ir_segments,SpO2_mean,Sub,fs. Require 1620x1250,250Hz,9 subjects. Return raw(N,2,150) at30Hz,y,s,ids; preserve rows, use resample_poly."
+    },
+    {
+      "index": 2,
+      "characters": 175,
+      "text": "Use padtype=\"line\" in load resampling. Write recent_features.py extract(raw,fs=30)->X,names: waveform stats, derivatives, cardiac spectrum and peak timing. No labels or force."
+    },
+    {
+      "index": 3,
+      "characters": 191,
+      "text": "Write recent_models.py FCN: temporal zscore per channel, valid Conv1d widths 2,8,8,16,24,32,48,1, all kernels3. ReLU except last, maxpool2 after first two, global mean. No BN, dense or force."
+    },
+    {
+      "index": 4,
+      "characters": 175,
+      "text": "Add DCT: temporal ortho DCT-II bins3:100; SepConv widths2,4,6 k3 same ReLU; Conv6->8 k3 same ELU; then widths8,12,16,24,1 kernels3,7,5,3,1 valid, ELU except last; global mean."
+    },
+    {
+      "index": 5,
+      "characters": 198,
+      "text": "Write recent_fit.py fit(X,y,s,tr,va,p,seed,epochs=None)->model,epoch. FCN/DCT, AdamW MSE, train-only target scaling. Max240, warm30, patience25 on clipped person RMSE. Fixed refit has no validation."
+    },
+    {
+      "index": 6,
+      "characters": 170,
+      "text": "Patch DCT.forward: zscore each channel over time before DCT. In train_epoch add finite gradient norm clipping at5. In fit_epochs start validation at31. Give replacements."
+    },
+    {
+      "index": 7,
+      "characters": 193,
+      "text": "Write recent_run.py --npz --splits --model FCN/DCT --out. Reuse train_cf.load_splits, tune4 lr/wd pairs, seed2026; refit3 seeds at median epoch. Save pt, replay, predictions and person metrics."
+    },
+    {
+      "index": 8,
+      "characters": 181,
+      "text": "Use GRID lr{.001,.003} x wd{.001,.01}, batch128, torch threads1. Replace tune to select by person MAE+RMSE, keeping RMSE early stopping. Print each inner fit. Update summary metric."
+    },
+    {
+      "index": 9,
+      "characters": 197,
+      "text": "Write unittest test_recent.py: DCT vs scipy on time axis, affine invariance, constants, subject leakage rejection, train-only target scale, poisoned test labels, fixed refit and save/reload parity."
+    },
+    {
+      "index": 10,
+      "characters": 177,
+      "text": "Write recent_gpr.py configure(tc): GPR_2023 grid k=11/all x RBF/Matern1.5. Override fit_partition using train-only scaling/f_regression and GPR marginal likelihood, no restarts."
+    },
+    {
+      "index": 11,
+      "characters": 198,
+      "text": "Fix configure signature to fit_partition(data,model,params,train). Write run_gpr.py --npz --splits --out using load/extract/configure/tc.run. Save feature names, all tables, models and hash summary."
+    },
+    {
+      "index": 12,
+      "characters": 182,
+      "text": "Set GPR initial length_scale=sqrt(selected feature count), avoiding near-diagonal kernels in82D. Record optimized kernel and selected feature names per fold. Give exact replacements."
+    },
+    {
+      "index": 13,
+      "characters": 199,
+      "text": "Fix run_gpr: outer,splits=load_splits; tc.run(data,outer,splits,out). Data needs valid_acdc and valid_lit masks. Give edits and smoke_recent.py --npz for loading/features and tiny synthetic GPR fits."
+    },
+    {
+      "index": 14,
+      "characters": 192,
+      "text": "Write merge_recent.py --fcn --dct --gpr --controls --npz --out. Merge metrics/predictions, preserving seeds. Reuse compare_lit and audit_cf.audit for paired plots and row/subject/label parity."
+    },
+    {
+      "index": 15,
+      "characters": 185,
+      "text": "Write unittest test_merge_recent.py: preserve3 neural seeds and deterministic GPR, reject duplicate rows/wrong labels, verify seed-averaged errors instead of ensemble prediction errors."
+    },
+    {
+      "index": 16,
+      "characters": 184,
+      "text": "Write plot_recent.py --csv --out. Plot Full, No-force, FCN,DCT,GPR from model_comparison.csv: MAE blue, RMSE orange. Add Full MAE reduction% panel versus each. English labels, PNG/PDF."
+    },
+    {
+      "index": 17,
+      "characters": 100,
+      "text": "The No-force model ID is branch_no_force, not branch_ppg. Give the corrected LABELS dictionary only."
+    },
+    {
+      "index": 18,
+      "characters": 199,
+      "text": "Controls contain raw values inconsistent with y_hat. Patch load_predictions: for controls only, set raw to NaN where clip(raw)!=y_hat, keep outputs unchanged and record rejected rows. Add a unittest."
+    }
+  ],
+  "prompt_input": "Character-by-character pressSequentially, chunks of 25",
+  "max_characters": 200,
+  "max_sentences": 3,
+  "english_only": true,
+  "local_uploads": [],
+  "code_downloads": [],
+  "code_transfer": "Code editor Ctrl+A/C, then local apply_patch",
+  "public_architecture_read": "https://github.com/MahdiFarvardin/MEDVSE/blob/main/Code/models/models.py",
+  "public_architecture_commit": "cdab0a926021338b37a58f18d6f84adeb845a4ea",
+  "public_code_directly_downloaded": false,
+  "local_changes_to_existing_models": false,
+  "sentence_limit_met": false,
+  "over_sentence_limit_prompt_indices": [
+    5,
+    6,
+    8,
+    16
+  ],
+  "process_deviation": "Prompts 5, 6, 8 and 16 contain four sentence-like units. All 18 prompts remain English and at most 200 characters, typed character by character. No local uploads or code downloads occurred."
+}

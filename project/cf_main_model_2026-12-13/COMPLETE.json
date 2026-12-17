@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "model": "MAE-aligned physics-only, 339 parameters",
+  "poster_pdf": "poster_main_physics_2026-12-13/output/Contact_Force_SpO2_Poster_Main_Physics.pdf",
+  "poster_pptx": "poster_main_physics_2026-12-13/output/Contact_Force_SpO2_Poster_Main_Physics.pptx",
+  "comparison": "cf_main_model_2026-12-13/COMPARISON.md",
+  "figure_source": "cf_main_model_2026-12-13/tables/four_model_comparison.csv",
+  "gate": "cf_main_model_2026-12-13/gate_verified.json",
+  "main_MAE_reduction_vs_matched_no_force_pct": 17.61697101641753,
+  "RMSE_increase_vs_original_Full_pct": 17.233876499094475,
+  "original_Full_MAE_difference_uncertain": true,
+  "poster_original_latest_paths_updated": true,
+  "previous_poster_archived": true
+}

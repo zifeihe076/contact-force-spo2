@@ -1,0 +1,27 @@
+[
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\adapt_cf.py",
+    "sha256": "B2438114B8786E398EF1C4B7DEF3FE41C10B807A8DCBC25184FE202280857490",
+    "bytes": 2350
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\prepare_cf.py",
+    "sha256": "A185F7289C925ACE357A85D12187D6CFF38B5CB610F9CE215535E70B30714D6F",
+    "bytes": 5266
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\test_adapt_cf.py",
+    "sha256": "DACC9A4576DC3FA017AF29DEF6A55AEF0EFFB4D5B2C42C45B40426DE4DDC2BA7",
+    "bytes": 4686
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\code\\audit_cf.py",
+    "sha256": "B2CE711F66CCC82F44B5F696157179D4FED12E512794ACF6062B42D52A90BB8E",
+    "bytes": 11040
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\code\\train_cf.py",
+    "sha256": "1FC438306CB65F010077ED960EBF2A9E6D427220FF81EA7F238DDA766D74C484",
+    "bytes": 32864
+  }
+]

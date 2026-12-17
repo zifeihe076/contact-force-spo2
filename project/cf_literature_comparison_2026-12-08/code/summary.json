@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "dataset": "cf",
+  "old_lower_bound": 85.0,
+  "new_lower_bound": 90.0,
+  "upper_bound": 100.0,
+  "replacement_rule": "standalone 85. literal to 90.",
+  "source_files_preserved": true,
+  "syntax_verified": true,
+  "files": [
+    {
+      "source": "D:\\COURSE WORK\\MML\\project\\wf_literature_comparison_2026-12-08\\train_lit.py",
+      "output": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\code\\train_cf.py",
+      "source_sha256": "072041d6b77ba7f7a04bc982471bfbdf0a05e6e8585864b522fe8df7bbc71417",
+      "output_sha256": "1fc438306cb65f010077ed960ebf2a9e6d427220ff81ea7f238dda766d74c484",
+      "replacements": 7
+    },
+    {
+      "source": "D:\\COURSE WORK\\MML\\project\\wf_literature_comparison_2026-12-08\\audit_compare.py",
+      "output": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\code\\audit_cf.py",
+      "source_sha256": "6f3df7ebd7ae864a81822d41ee0544b06e3fc363de6a2742ce413344b951c7f0",
+      "output_sha256": "b2ce711f66ccc82f44b5f696157179d4fed12e512794acf6062b42d52a90bb8e",
+      "replacements": 1
+    }
+  ]
+}

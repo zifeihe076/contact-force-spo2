@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "baseline": "branch_full",
+  "n_models": 11,
+  "n_subjects": 9,
+  "bootstrap_repeats": 10000,
+  "bootstrap_seed": 2026,
+  "bootstrap_unit": "subject",
+  "shared_bootstrap_draws": true,
+  "matched_subject_support_verified": true,
+  "matched_row_support_verified": false,
+  "aggregation": "equal_person_mean",
+  "gain_definition": "baseline_error_minus_model_error",
+  "confidence_interval": "percentile_95",
+  "model_refitting_performed": false,
+  "inputs": {
+    "literature": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\literature_runs\\test_person_metrics.csv",
+      "sha256": "42991dff8e5d7932cfefee47c96ce212a72289673d4fafd23bfdc15f0f92bab0"
+    },
+    "controls": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_progress_review\\experiments\\comparison\\seed_averaged_subject_metrics.csv",
+      "sha256": "f5a15db4c0a9a2d287a5fdd39728dda415e98b031cccba97381e3d405b123970"
+    },
+    "comparator": {
+      "path": "D:\\COURSE WORK\\MML\\project\\wf_literature_comparison_2026-12-08\\compare_lit.py",
+      "sha256": "b174b472110e5916e1d58c79f79d1abdde435e441a42aeeedb0bb59202a59102"
+    }
+  },
+  "outputs": {
+    "macro_metrics.csv": "371f37d7539cf788d9fb0a39cde381bce83f46b9a4c924bf1d473357334ac646",
+    "model_comparison.pdf": "ef4981a9d351bf10fe7575f6d8d6f6bf3be23bece414692fe4b9878d43a72c10",
+    "model_comparison.png": "f87f0019e955ce2ae05c21c17c5ca243ed6d526bf584cc23bcc6bd8c155c1c00",
+    "paired_bootstrap.csv": "9e765663eff99354d9303f16d1bfe51c8f095f550aecce995c70e02330cc1156",
+    "paired_bootstrap.pdf": "e88e9ffafc82bb79c48b02c634a6c777eb8d47b5dcbf74e25d12006cb6cd9c89",
+    "paired_bootstrap.png": "a6c83f49a385ecac61dc09f317ca0198d4b677b68cb64487ae2e4a17c8420d70",
+    "paired_person_gains.csv": "781229fff7266e4cbafef6c0a269b2181c24dc1fa5242bd447a90dee0914ed9b",
+    "person_metrics.csv": "aa06385fcefde96e254ebeb05efb2d5186d7c14891ffb3d4c811b4053212b591"
+  }
+}

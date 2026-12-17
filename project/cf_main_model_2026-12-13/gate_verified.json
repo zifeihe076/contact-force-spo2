@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "model": "MAE-aligned physics-only 339",
+  "n_models": 27,
+  "n_per_condition": 4860,
+  "missing_force_released": 0,
+  "missing_force_deferred": 4860,
+  "clean_released": 4860,
+  "mode": "gate_only",
+  "source": "gate/task_metrics.csv",
+  "weights_verified": true,
+  "trace_sha256": "9102e19adaf4cd9e0d2ea9647b352369177c1cc813691ab1f45fd9e4cf9b4403"
+}

@@ -1,9 +1,9 @@
-# Data access and scope
+# Data access and public distribution
 
-Zifei He confirms access to self-collected red/infrared PPG, contact force and reference saturation labels, and permission for ECE 532 coursework. This progress review uses only CF-controlled data: nine subjects, 1,620 five-second windows at 250 Hz. The supplied export is the starting point; acquisition outside that export is not reconstructed.
+Zifei He has access to the self-collected CF-controlled red/infrared PPG, contact-force values and reference saturation labels. The author explicitly authorized public distribution of the original CF MAT export, segment labels and model weights in this repository and its releases.
 
-Reference saturation is used for training and offline scoring, never inference-time admission or repair. Values span 95–97%. Exported force–label profiles match across subjects despite the author's confirmation of independent labels. The repeated pattern remains a limitation and is not altered or screened out.
+The current study uses nine participants, 1,620 five-second segments sampled at 250 Hz, and 15 nominal controlled force levels from 0.2 to 3.0 N. The supplied MATLAB export is the raw starting point available for reproduction. It does not reconstruct acquisition before that export. Exported scalar force does not measure within-window variation.
 
-Subject-separated partitions and training-only normalization are verified in replay. On November 30, 2026, the author explicitly confirmed the right to publicly release the original self-collected PPG export, per-window saturation labels and model weights. This supersedes the earlier course-only distribution statement.
+Reference saturation is used for training and offline evaluation, not inference-time release or repair. Its narrow 95–97% range and repeated exported force-label profiles remain limitations. Labels and windows are not changed or screened for publication.
 
-The repository source tree contains code, configuration, reports and aggregate outputs. The complete CF reproduction payload, including raw MAT data, derived features, 108 checkpoints and per-window evaluation traces, is distributed through the repository's `progress-review-2026-11-30` release. The thesis and WF-PPG dataset are excluded. This document records the author's explicit public-release authorization.
+The complete final-release ZIP includes the CF raw export, prepared features, model weights and traces. The thesis, WF-PPG dataset and conversation evidence bundle are excluded. Historical progress-review releases describe earlier models and should not be substituted for the current final-release payload.

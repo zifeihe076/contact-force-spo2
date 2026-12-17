@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "tests": {
+    "passed": 142,
+    "skipped": 1,
+    "skip": "Windows symlink permission"
+  },
+  "raw_preprocessing_sha256": "9fb6c5e14f2479c073df32ab3eb1ccaef2fa9d19174f6657e6f6b7a993424c87",
+  "raw_preprocessing_matches_adopted_features": true,
+  "smoke": "experiments/smoke/20261217_120258_332649",
+  "cpu": "experiments/cpu/20261217_120403_315660",
+  "elapsed_seconds": 18.978743200190365,
+  "peak_rss_mib": 507.09375,
+  "cpu_slots": 4,
+  "receipt_faults": [],
+  "strict_receipt_validation": "passed",
+  "model_parameters": 339,
+  "main_MAE": 0.4229253023249622,
+  "main_RMSE": 0.6005245256163151,
+  "matched_no_force_MAE": 0.5133645940709998,
+  "matched_no_force_RMSE": 0.6216688798844926,
+  "scientific_settings_changed": false
+}

@@ -12,7 +12,17 @@ SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 os.environ["CUDA_VISIBLE_DEVICES"] = ""
 from measure import measure
-from src.science import run_science
+from src import ROOT
+src_path = str(ROOT / "src")
+if src_path in sys.path:
+    sys.path.remove(src_path)
+sys.path.insert(0, src_path)
+import torch
+import portable
+import gate_main
+import review_gate
+from current_setup import setup
+from current_replay import replay
 from src.receipt import build_receipt
 
 def resolve_path(value):
@@ -68,12 +78,34 @@ def load_index(cfg):
     return index
 
 def execute(cfg):
-    preprocessed = prepare_npz(cfg["npz"])
+    study = (ROOT/cfg["study"]).resolve()
+    config = (ROOT/cfg["model_config"]).resolve()
+    out = (ROOT/cfg["out"]).resolve()
+    for path in (study, config, out):
+        if not path.is_relative_to(ROOT):
+            raise ValueError(f"Path escapes ROOT: {path}")
+    seeds = list(cfg["seeds"])
+    folds = list(cfg["folds"])
+    limit = cfg.get("limit")
+    assert seeds and len(seeds) == len(set(seeds))
+    assert folds and len(folds) == len(set(folds))
+    model_cfg, data, splits, manifest, selected = setup(study, config, ROOT)
+    model_cfg["trainer"] = str(portable.resolve_input(model_cfg["trainer"], ROOT))
+    assert set(seeds) <= set(selected["seed"])
+    assert set(folds) <= set(splits)
+    torch.set_num_threads(int(cfg.get("torch_num_threads", 1)))
+    torch.use_deterministic_algorithms(True)
+    if torch.cuda.is_initialized():
+        raise RuntimeError("CUDA already initialized")
+    out.mkdir(parents=True, exist_ok=True)
     if cfg.get("comparison"):
-        run_science(ROOT, cfg["out"], cfg["npz"])
-    from review_gate import run_gate
-    result = run_gate(npz=cfg["npz"], index=load_index(cfg), seeds=cfg["seeds"], folds=cfg["folds"], limit=cfg["limit"], out=cfg["out"] / "gate")
-    return result, preprocessed
+        replay(study, model_cfg, out/"comparison", seeds, folds)
+    index = load_index(cfg)
+    opener = gate_main.make_opener(study, data, splits, model_cfg, manifest, selected)
+    with gate_main.patch_open_fold(opener):
+        result = review_gate.run_gate(model_cfg["npz"], index, seeds, folds, limit, out/"gate")
+    return result, False
+
 
 def main():
     parser = argparse.ArgumentParser()

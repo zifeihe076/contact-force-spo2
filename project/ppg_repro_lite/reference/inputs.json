@@ -1,0 +1,309 @@
+{
+  "prepared": {
+    "cf": {
+      "ir_segments": {
+        "shape": [
+          1620,
+          1250
+        ],
+        "dtype": "<f4",
+        "sha256": "17a8a559d4a08e0cef4e06dd8448a6d83afb410a891b6eb77a274b2ccbc85a9e"
+      },
+      "red_segments": {
+        "shape": [
+          1620,
+          1250
+        ],
+        "dtype": "<f4",
+        "sha256": "2929ffd44e4b4378ed2f90c0005c144a5f8e0cd806226e1decdad04508a8f9b3"
+      },
+      "contact_force_segments": {
+        "shape": [
+          1620,
+          1250
+        ],
+        "dtype": "<f4",
+        "sha256": "824eac4f8643b021cc49ac07ffc389c72a966902473b5c3a24e0497cf0296d04"
+      },
+      "SpO2_segments": {
+        "shape": [
+          1620,
+          1250
+        ],
+        "dtype": "<f4",
+        "sha256": "6e29a895ac9b12963c062b079544e8bb234f502ced3a5c837b516a0d559b471b"
+      },
+      "contact_force_mean": {
+        "shape": [
+          1620
+        ],
+        "dtype": "<f4",
+        "sha256": "b81876b4510032ad6a6281217c9e334464afc7906576690a9107d30fbc580fa7"
+      },
+      "SpO2_mean": {
+        "shape": [
+          1620
+        ],
+        "dtype": "<f4",
+        "sha256": "c1e5bd5a2e4a2ccb50037983f7f648217a8f97150816a80255037fe782be43c1"
+      },
+      "phys_feat_segments": {
+        "shape": [
+          1620,
+          5
+        ],
+        "dtype": "<f4",
+        "sha256": "e6e195237f54e60a9841e323c3e1eb0ceeb68cc0af784a970ac1c3eca880ac22"
+      },
+      "Sub": {
+        "shape": [
+          1620
+        ],
+        "dtype": "<i8",
+        "sha256": "6cd69c0d9c60e5cd9d89f20e2db91b61a82fbb0bd00452d41499eca1b812da5c"
+      },
+      "fs": {
+        "shape": [
+          1
+        ],
+        "dtype": "<i8",
+        "sha256": "01f39b1cebbf79712f5a9b9907f6d581bb3df799c98ad8db4bd22d33de5de286"
+      },
+      "segment_len": {
+        "shape": [
+          1
+        ],
+        "dtype": "<i8",
+        "sha256": "c99994f825ebf34eeabf0a75053a88ed764225cdf2416f4ba4166d2c808a2372"
+      }
+    },
+    "wf": {
+      "phys_feat_segments": {
+        "shape": [
+          10168,
+          5
+        ],
+        "dtype": "<f4",
+        "sha256": "e5b84c40ed3e138594f8cf3af1c6ecb50b0d154077260472c9542245cab7695b"
+      },
+      "contact_force_mean": {
+        "shape": [
+          10168
+        ],
+        "dtype": "<f8",
+        "sha256": "4837cecaa982d9a5776a71b29d7d1793ce333cdc2ccc231aeb4dd31c130520d3"
+      },
+      "SpO2_mean": {
+        "shape": [
+          10168
+        ],
+        "dtype": "<f8",
+        "sha256": "ac84cc32df20d4eea23dbfb55539d863cb61ec9985b5d2bc99048a17aa56f4c3"
+      },
+      "Sub": {
+        "shape": [
+          10168
+        ],
+        "dtype": "<i8",
+        "sha256": "89951b831e3bc99532d6f7044d9332e543bbc45d1f776ffef7158dc3f284032f"
+      }
+    }
+  },
+  "legacy": {
+    "cf": {
+      "ir_segments": {
+        "shape": [
+          1620,
+          1250
+        ],
+        "dtype": "<f4",
+        "sha256": "17a8a559d4a08e0cef4e06dd8448a6d83afb410a891b6eb77a274b2ccbc85a9e"
+      },
+      "red_segments": {
+        "shape": [
+          1620,
+          1250
+        ],
+        "dtype": "<f4",
+        "sha256": "2929ffd44e4b4378ed2f90c0005c144a5f8e0cd806226e1decdad04508a8f9b3"
+      },
+      "contact_force_segments": {
+        "shape": [
+          1620,
+          1250
+        ],
+        "dtype": "<f4",
+        "sha256": "824eac4f8643b021cc49ac07ffc389c72a966902473b5c3a24e0497cf0296d04"
+      },
+      "SpO2_segments": {
+        "shape": [
+          1620,
+          1250
+        ],
+        "dtype": "<f4",
+        "sha256": "6e29a895ac9b12963c062b079544e8bb234f502ced3a5c837b516a0d559b471b"
+      },
+      "contact_force_mean": {
+        "shape": [
+          1620
+        ],
+        "dtype": "<f4",
+        "sha256": "b81876b4510032ad6a6281217c9e334464afc7906576690a9107d30fbc580fa7"
+      },
+      "SpO2_mean": {
+        "shape": [
+          1620
+        ],
+        "dtype": "<f4",
+        "sha256": "c1e5bd5a2e4a2ccb50037983f7f648217a8f97150816a80255037fe782be43c1"
+      },
+      "phys_feat_segments": {
+        "shape": [
+          1620,
+          5
+        ],
+        "dtype": "<f4",
+        "sha256": "917e1cef89a429cfea797de906c6e19ea47afb1a5e39e2bce79351d7435ac7b5"
+      },
+      "Sub": {
+        "shape": [
+          1620
+        ],
+        "dtype": "<i8",
+        "sha256": "6cd69c0d9c60e5cd9d89f20e2db91b61a82fbb0bd00452d41499eca1b812da5c"
+      },
+      "fs": {
+        "shape": [
+          1
+        ],
+        "dtype": "<i8",
+        "sha256": "01f39b1cebbf79712f5a9b9907f6d581bb3df799c98ad8db4bd22d33de5de286"
+      },
+      "segment_len": {
+        "shape": [
+          1
+        ],
+        "dtype": "<i8",
+        "sha256": "c99994f825ebf34eeabf0a75053a88ed764225cdf2416f4ba4166d2c808a2372"
+      }
+    },
+    "wf": {
+      "phys_feat_segments": {
+        "shape": [
+          10168,
+          5
+        ],
+        "dtype": "<f4",
+        "sha256": "e5b84c40ed3e138594f8cf3af1c6ecb50b0d154077260472c9542245cab7695b"
+      },
+      "contact_force_mean": {
+        "shape": [
+          10168
+        ],
+        "dtype": "<f8",
+        "sha256": "4837cecaa982d9a5776a71b29d7d1793ce333cdc2ccc231aeb4dd31c130520d3"
+      },
+      "SpO2_mean": {
+        "shape": [
+          10168
+        ],
+        "dtype": "<f8",
+        "sha256": "ac84cc32df20d4eea23dbfb55539d863cb61ec9985b5d2bc99048a17aa56f4c3"
+      },
+      "Sub": {
+        "shape": [
+          10168
+        ],
+        "dtype": "<i8",
+        "sha256": "89951b831e3bc99532d6f7044d9332e543bbc45d1f776ffef7158dc3f284032f"
+      }
+    }
+  },
+  "feature_order": {
+    "cf": [
+      "ir_segments",
+      "red_segments",
+      "contact_force_segments",
+      "SpO2_segments",
+      "contact_force_mean",
+      "SpO2_mean",
+      "phys_feat_segments",
+      "Sub",
+      "fs",
+      "segment_len"
+    ],
+    "wf": [
+      "phys_feat_segments",
+      "contact_force_mean",
+      "SpO2_mean",
+      "Sub"
+    ]
+  },
+  "wf_source_segments": {
+    "ir_segments": {
+      "shape": [
+        10168
+      ],
+      "dtype": "|O",
+      "sha256": "089146f0e8f7cddec4b217b0fde622f8ded2b46a021e4a95bb406a039c2875d9"
+    },
+    "red_segments": {
+      "shape": [
+        10168
+      ],
+      "dtype": "|O",
+      "sha256": "f95ca327907d599364c2ec95e5192f2cbe2f38a19fd72352b46a759fd8582891"
+    },
+    "contact_force_segments": {
+      "shape": [
+        10168
+      ],
+      "dtype": "|O",
+      "sha256": "54982082ab58085e5e509b4285794f46bee386c63e2afeac21582c36217ac58d"
+    },
+    "SpO2_segments": {
+      "shape": [
+        10168
+      ],
+      "dtype": "|O",
+      "sha256": "2d512fe5c482000c26091f54f11543c2943f4f5af7efe60b9d36042c80332e7b"
+    },
+    "contact_force_mean": {
+      "shape": [
+        10168
+      ],
+      "dtype": "<f4",
+      "sha256": "135ee1cb495c60f9e7bfbba55bbc6d14b058d1d41ffa24239f758edb11cd60c9"
+    },
+    "SpO2_mean": {
+      "shape": [
+        10168
+      ],
+      "dtype": "<f4",
+      "sha256": "7aaf5f4c0ce5966766bdc2a32ca8948093e2d23886a021e5bc811b948ae20a49"
+    },
+    "beat_start_segments": {
+      "shape": [
+        10168,
+        4
+      ],
+      "dtype": "|O",
+      "sha256": "d48c4a6fb5827af563d76400b82ec3fe23866a5d65d938b346965431f0f34eb2"
+    },
+    "beat_end_segments": {
+      "shape": [
+        10168,
+        4
+      ],
+      "dtype": "|O",
+      "sha256": "f75902441910961849d1bbd1e6ceda8a19826bcc23e33e286687af6ba9e0939a"
+    },
+    "Sub": {
+      "shape": [
+        10168
+      ],
+      "dtype": "<i8",
+      "sha256": "89951b831e3bc99532d6f7044d9332e543bbc45d1f776ffef7158dc3f284032f"
+    }
+  }
+}

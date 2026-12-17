@@ -1,0 +1,529 @@
+{
+  "schema": "cf-progress/1.0",
+  "created_at": "2026-12-17T17:04:23.075953+00:00",
+  "run_dir": "experiments/cpu/20261217_120403_315660",
+  "status": "observational_only",
+  "evidence": [
+    {
+      "path": "config/cpu.yaml",
+      "kind": "config",
+      "sha256": "60771eaacf862bbf6cc642846796f9bce7dc5cb35fa7ff012ab25227fa71e6ca",
+      "bytes": 491
+    },
+    {
+      "path": "config/model_index.csv",
+      "kind": "model_index",
+      "sha256": "e4875b92296d144ec90105b30b7da9b0701da3dadf25cecc34193c016ec2778d",
+      "bytes": 4619
+    },
+    {
+      "path": "experiments/cpu/20261217_120403_315660/compute.json",
+      "kind": "compute",
+      "sha256": "6b6f4c03abb72aa82e593e69430ce51b5ef8aa01332bd7c6864cfc63bfc830e7",
+      "bytes": 3272
+    },
+    {
+      "path": "experiments/cpu/20261217_120403_315660/gate/act_defer_traces.csv",
+      "kind": "trace",
+      "sha256": "9102e19adaf4cd9e0d2ea9647b352369177c1cc813691ab1f45fd9e4cf9b4403",
+      "bytes": 49647819
+    },
+    {
+      "path": "experiments/cpu/20261217_120403_315660/gate/fold_metrics.csv",
+      "kind": "gate",
+      "sha256": "9b34860cd7bf3bcf61e06de967b5b00903f2064490f9ad6e2371ad96502e91c5",
+      "bytes": 8317
+    },
+    {
+      "path": "experiments/cpu/20261217_120403_315660/gate/policy_metadata.csv",
+      "kind": "gate",
+      "sha256": "9bc0ae3af9cdd949af29d9d557dee03d3bf51fb23e5a6c18de88f76ec354e0ac",
+      "bytes": 4492
+    },
+    {
+      "path": "experiments/cpu/20261217_120403_315660/gate/policy_metrics.csv",
+      "kind": "gate",
+      "sha256": "f93dd280c7024cee3693c046eb60ed9c8cd338b068099ca2758fa29b0e1c88dd",
+      "bytes": 533
+    },
+    {
+      "path": "experiments/cpu/20261217_120403_315660/gate/task_metrics.csv",
+      "kind": "gate",
+      "sha256": "3c4b23f43e49d964d820f41ca5d54624a345a102678ac9d15ada8a6c6ff8948e",
+      "bytes": 1885
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2026/fold_001.pt",
+      "kind": "checkpoint",
+      "sha256": "b1dadd01de7c8fc5648c3c02f5f4eaec824c9835d22a37f366a2e9c841e8ec2f",
+      "bytes": 33295
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2026/fold_002.pt",
+      "kind": "checkpoint",
+      "sha256": "88863f3c0553001fe501ca07ecdb3f36076ed637bfe62eb2df92a6b4739d9e38",
+      "bytes": 33039
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2026/fold_003.pt",
+      "kind": "checkpoint",
+      "sha256": "59288ba2b04994e759da406bc473dd883a623bbeb6b9a61ab1ca27a8fe947ed7",
+      "bytes": 33167
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2026/fold_004.pt",
+      "kind": "checkpoint",
+      "sha256": "a8d1259340d31d843e18f54d6ce4eabaf84101c470ff24c3ce23ff28982f1037",
+      "bytes": 29199
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2026/fold_005.pt",
+      "kind": "checkpoint",
+      "sha256": "3c3a9f044c6d298318a9362c0d6ea9a542a65858ac47033eee46c38a0973c190",
+      "bytes": 33231
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2026/fold_006.pt",
+      "kind": "checkpoint",
+      "sha256": "bee5718381317c0d2ed575aac611c399ed46d6f8ee9f3dcc1803b7c4bf9951f3",
+      "bytes": 32975
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2026/fold_007.pt",
+      "kind": "checkpoint",
+      "sha256": "c599ffb1e0dcc7faa510d22640aa7fa041f6314092abaab367574d338e83f341",
+      "bytes": 33423
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2026/fold_008.pt",
+      "kind": "checkpoint",
+      "sha256": "22faed3c0a3c30a7248c5fc27d280fd327ad6fd18c178d3d7bfe2d987c237992",
+      "bytes": 33295
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2026/fold_009.pt",
+      "kind": "checkpoint",
+      "sha256": "95a4cc7e2327af8cc517ca106da4723aa633050c6462b4ed01cd272f21099627",
+      "bytes": 33295
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2027/fold_001.pt",
+      "kind": "checkpoint",
+      "sha256": "71c46774163244021e8e2003f2e779f931e7456cc19db360f024e9f64cb1240a",
+      "bytes": 33295
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2027/fold_002.pt",
+      "kind": "checkpoint",
+      "sha256": "5c1f69787c367c20028e0b29791506c399b0d17d3acb28b4cd17033c98403827",
+      "bytes": 33039
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2027/fold_003.pt",
+      "kind": "checkpoint",
+      "sha256": "4452ca67d0883449e7d23466135c8e7291739cbb437149734b7563718f90713f",
+      "bytes": 33167
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2027/fold_004.pt",
+      "kind": "checkpoint",
+      "sha256": "2add6c6bb0078460b962b90211a015f66075e2bef174d37ecf68faaff3102c6f",
+      "bytes": 29199
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2027/fold_005.pt",
+      "kind": "checkpoint",
+      "sha256": "69f20d94478ee7095b3e1186e8f5883d7a0e2f1cd3476e244a5545b7ae3de220",
+      "bytes": 33231
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2027/fold_006.pt",
+      "kind": "checkpoint",
+      "sha256": "18bebda47380ec1fdfd39b1400dca69711b92c8752d474e97a9e91a1e37253dd",
+      "bytes": 32975
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2027/fold_007.pt",
+      "kind": "checkpoint",
+      "sha256": "2c6bec58ba8ce012626d5ba8bc0bed652efa13f9e3499734d7da6b58456915f7",
+      "bytes": 33423
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2027/fold_008.pt",
+      "kind": "checkpoint",
+      "sha256": "47923181463cc253bb659d0291dd5d81210f8ca4b7eb7ca5981aac3af3bc0d4a",
+      "bytes": 33295
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2027/fold_009.pt",
+      "kind": "checkpoint",
+      "sha256": "31c205a9308b149a30738d43dcd1c71d584f33e1b03465913104712a016b6a23",
+      "bytes": 33295
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2028/fold_001.pt",
+      "kind": "checkpoint",
+      "sha256": "c011802d9b0e8bf44ed4a6d1a146b41817fae4645b6c8a148b49307ac74a76d8",
+      "bytes": 33295
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2028/fold_002.pt",
+      "kind": "checkpoint",
+      "sha256": "4b917c788824e297bd7f40a5ea8810345515d9ed77e2f9c732be9518b3d9e46c",
+      "bytes": 33039
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2028/fold_003.pt",
+      "kind": "checkpoint",
+      "sha256": "51f8b2e34c2c6923b193d6f90feee54528d6f2f71ec13f33d36c8fe820d1d5fa",
+      "bytes": 33167
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2028/fold_004.pt",
+      "kind": "checkpoint",
+      "sha256": "c05a241ae0832723beba5f4a363069fe1bc9e2ace124efdc0bfe4cefb9145378",
+      "bytes": 29199
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2028/fold_005.pt",
+      "kind": "checkpoint",
+      "sha256": "ded423391333f8af58efbf4914cd3061c75f5abe01436ccabbc40542e7f35549",
+      "bytes": 33231
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2028/fold_006.pt",
+      "kind": "checkpoint",
+      "sha256": "d90e5b5cdfed88e364fc5adb1d3417df380139571ddaf5df0be0151a58dc2a99",
+      "bytes": 32975
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2028/fold_007.pt",
+      "kind": "checkpoint",
+      "sha256": "4686c1ba181914d4ef681fd9e1904a0fa2ece3db29f8cffef7e3e87054f6e11e",
+      "bytes": 33423
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2028/fold_008.pt",
+      "kind": "checkpoint",
+      "sha256": "8d73827d4e1d83ff9f5964647d206103a7229fcbfc6258223306c92deecc2a1d",
+      "bytes": 33295
+    },
+    {
+      "path": "project/cf_physics_only_reproduction_2026-12-13/mae_aligned/models/cf/full/seed_2028/fold_009.pt",
+      "kind": "checkpoint",
+      "sha256": "62466b001bba770293b5fb168425e96d43ec185cc239b252b852b9236ffaad27",
+      "bytes": 33295
+    },
+    {
+      "path": "project/repro_lite_full_validation/prepared/cf_features.npz",
+      "kind": "npz",
+      "sha256": "9fb6c5e14f2479c073df32ab3eb1ccaef2fa9d19174f6657e6f6b7a993424c87",
+      "bytes": 32460916
+    }
+  ],
+  "claims": {
+    "observational": [
+      {
+        "claim": "Recorded ACT implies all final checks and finite prediction in [90, 100]",
+        "evidence": [
+          "experiments/cpu/20261217_120403_315660/gate/act_defer_traces.csv"
+        ],
+        "status": "supported",
+        "claim_type": "observational",
+        "risk_tier": "low"
+      },
+      {
+        "claim": "Recorded DEFER implies empty prediction",
+        "evidence": [
+          "experiments/cpu/20261217_120403_315660/gate/act_defer_traces.csv"
+        ],
+        "status": "supported",
+        "claim_type": "observational",
+        "risk_tier": "low"
+      },
+      {
+        "claim": "Recorded faulty ACT implies verified repair",
+        "evidence": [
+          "experiments/cpu/20261217_120403_315660/gate/act_defer_traces.csv"
+        ],
+        "status": "supported",
+        "claim_type": "observational",
+        "risk_tier": "low"
+      }
+    ],
+    "deferred": [
+      {
+        "claim": "Predictive superiority over baseline",
+        "status": "deferred",
+        "reason": "Not established by recorded evidence",
+        "claim_type": "deferred",
+        "risk_tier": "high"
+      },
+      {
+        "claim": "Causal identification of contact force effects",
+        "status": "deferred",
+        "reason": "Not established by recorded evidence",
+        "claim_type": "deferred",
+        "risk_tier": "high"
+      },
+      {
+        "claim": "Generalization to unseen subjects",
+        "status": "deferred",
+        "reason": "Not established by recorded evidence",
+        "claim_type": "deferred",
+        "risk_tier": "high"
+      },
+      {
+        "claim": "Clinical validity",
+        "status": "deferred",
+        "reason": "Not established by recorded evidence",
+        "claim_type": "deferred",
+        "risk_tier": "high"
+      },
+      {
+        "claim": "Universal safety beyond recorded executions",
+        "status": "deferred",
+        "reason": "Not established by recorded evidence",
+        "claim_type": "deferred",
+        "risk_tier": "high"
+      }
+    ]
+  },
+  "risk": {
+    "level": "undetermined",
+    "provenance_verified": true,
+    "trace_validated": true,
+    "invalid_act_count": 0,
+    "invalid_defer_count": 0,
+    "unverified_repair_count": 0,
+    "checkpoint_hash_mismatches": 0,
+    "scientific_validity": "unverified",
+    "causal_validity": "unverified"
+  },
+  "obligations": [
+    {
+      "id": "O1",
+      "requirement": "Readable compute metadata",
+      "status": "satisfied"
+    },
+    {
+      "id": "O2",
+      "requirement": "Hashed configuration, NPZ and model index",
+      "status": "satisfied"
+    },
+    {
+      "id": "O3",
+      "requirement": "Selected checkpoints match indexed SHA-256",
+      "status": "satisfied"
+    },
+    {
+      "id": "O4",
+      "requirement": "Valid trace evidence",
+      "status": "satisfied"
+    },
+    {
+      "id": "O5",
+      "requirement": "Recorded ACT implies all final checks and finite prediction in [90, 100]",
+      "status": "satisfied"
+    },
+    {
+      "id": "O6",
+      "requirement": "Recorded DEFER implies empty prediction",
+      "status": "satisfied"
+    },
+    {
+      "id": "O7",
+      "requirement": "Recorded faulty ACT implies verified repair",
+      "status": "satisfied"
+    }
+  ],
+  "policy": {
+    "default": "defer",
+    "allowed_actions": [
+      "act",
+      "defer"
+    ],
+    "clean_fault_marker": "clean",
+    "act_requires": {
+      "final_input_ok": true,
+      "final_model_ok": true,
+      "final_policy_ok": true,
+      "finite_prediction": true,
+      "prediction_range": [
+        90,
+        100
+      ],
+      "inclusive_bounds": true,
+      "repair_verified_if_faulty": true
+    },
+    "defer_requires": {
+      "empty_prediction": true
+    },
+    "validated_trace": "experiments/cpu/20261217_120403_315660/gate/act_defer_traces.csv",
+    "checkpoint_selection": "configured_seeds_and_folds",
+    "verify_indexed_sha256": true,
+    "fail_closed_on_invalid_evidence": true,
+    "embed_csv_rows": false,
+    "path_base": "project_root",
+    "hash_algorithm": "sha256"
+  },
+  "faults": [],
+  "summaries": {
+    "compute": {
+      "elapsed_seconds": 18.978743200190365,
+      "peak_rss_bytes": 531726336,
+      "peak_rss_mb": 531.726336,
+      "peak_rss_mib": 507.09375,
+      "baseline_rss_bytes": 236257280,
+      "peak_rss_increase_bytes": 295469056,
+      "device": "cpu",
+      "cpu_only": true,
+      "cpu_slots": 4,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "torch_num_threads": 1,
+      "torch_num_interop_threads": 8,
+      "blas_num_threads": 1,
+      "threadpools": [
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libiomp",
+          "filepath": "<external-path>",
+          "version": null
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libiomp",
+          "filepath": "<external-path>",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "<external-path>",
+          "version": "0.3.30",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "vcomp",
+          "filepath": "<external-path>",
+          "version": null
+        },
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "filepath": "<external-path>",
+          "version": "0.3.28",
+          "threading_layer": "pthreads",
+          "architecture": "SkylakeX"
+        }
+      ],
+      "cuda_initialized": false,
+      "torch_preimported": true,
+      "timing_includes_setup": true,
+      "timing_includes_torch_import": false,
+      "rss_scope": "process_tree",
+      "sampling_interval_ms": 50,
+      "n_memory_samples": 305,
+      "logical_cpus": 16,
+      "physical_cpus": 8,
+      "platform": "Windows-10-10.0.22631-SP0",
+      "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+      "dataset": "cf",
+      "project_root": ".",
+      "config_path": "config\\cpu.yaml",
+      "npz_path": "project\\repro_lite_full_validation\\prepared\\cf_features.npz",
+      "index_path": "config\\model_index.csv",
+      "output_base": "experiments\\cpu",
+      "output_path": "experiments\\cpu\\20261217_120403_315660",
+      "gate_output_path": "experiments\\cpu\\20261217_120403_315660\\gate",
+      "seeds": [
+        2026,
+        2027,
+        2028
+      ],
+      "folds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "limit": null,
+      "npz_existed_before_run": true,
+      "preprocessing_included": false,
+      "preprocessing_method": "cached_npz",
+      "checkpoint_loading_included": true,
+      "evaluation_included": true,
+      "report_writing_included": true,
+      "model_retraining": false,
+      "path_resolution": "project_root"
+    },
+    "provenance": {
+      "selected_pairs": 27,
+      "matched_pairs": 27,
+      "verified_pairs": 27,
+      "unique_checkpoints_hashed": 27,
+      "missing_pairs": 0,
+      "hash_mismatches": 0
+    },
+    "gate": {
+      "rows": 87480,
+      "act": 34020,
+      "defer": 53460,
+      "clean": 9720,
+      "fault": 77760,
+      "repair_verified": 24300,
+      "faulty_act": 24300,
+      "repaired_act": 24300,
+      "valid_act": 34020,
+      "invalid_act": 0,
+      "valid_defer": 53460,
+      "invalid_defer": 0,
+      "invalid_rows": 0,
+      "csv_files": 5,
+      "validated_trace": "experiments/cpu/20261217_120403_315660/gate/act_defer_traces.csv",
+      "fault_counts": {
+        "nonfinite_feature": 9720,
+        "nonpositive_feature": 9720,
+        "force_out_of_bounds": 9720,
+        "source_hash_mismatch": 9720,
+        "model_hash_mismatch": 9720,
+        "unknown_id": 9720,
+        "force_dropout": 9720,
+        "checker_exception": 9720
+      },
+      "check_failures": {
+        "final_input_ok": 43740,
+        "final_model_ok": 9720
+      },
+      "violation_counts": {},
+      "act_rate": 0.3888888888888889,
+      "defer_rate": 0.6111111111111112,
+      "fault_rate": 0.8888888888888888,
+      "invalid_act_rate": 0.0,
+      "invalid_defer_rate": 0.0,
+      "faulty_act_repair_rate": 1.0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+key,label,MAE,RMSE,reference,source,relative_MAE_reduction
+proposed,Proposed,0.4229253023249622,0.6005245256163151,,cf_physics_only_reproduction_2026-12-13/mae_aligned/macro_metrics.csv,0.0
+SVR_ACDC,AC/DC SVR,0.49628224854461006,0.5965478419967818,3,cf_literature_comparison_2026-12-08/comparison/macro_metrics.csv,0.14781295610466283
+GPR_2023,Feature GPR,0.5000560881261049,0.539467226771236,5,cf_recent_methods_2026-12-08/comparison/macro_metrics.csv,0.1542442690582576
+kNN_FFT_RMS,FFT/RMS kNN,0.5158040336184013,0.5517113946577571,4,cf_literature_comparison_2026-12-08/comparison/macro_metrics.csv,0.18006592666964683
+DCT,DCT,0.5218107555555557,0.5528357699557738,6,cf_recent_methods_2026-12-08/comparison/macro_metrics.csv,0.18950443657550364
+FCN,FCN,0.5235558106995885,0.5524877849562404,6,cf_recent_methods_2026-12-08/comparison/macro_metrics.csv,0.19220588582554587

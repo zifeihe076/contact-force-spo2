@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-13",
+  "task": "Fresh reproduction of the two annotated historical physical-only CF models",
+  "experimental_code_policy": "Reuse unchanged Chrome-authored training/replay code. New comparison Python generated inline in Chrome, copied locally and executed.",
+  "coding_conversation": "https://chatgpt.com/c/6b0c6f3a-c15c-83ea-b289-02bb4d6ed4a6",
+  "local_files_uploaded": false,
+  "generated_code_files_downloaded": false,
+  "prompt_input": "pressSequentially in chunks of at most 40 characters",
+  "source_algorithms_modified": false,
+  "configuration_change": "Remove the WF dataset entry from the historical two-dataset config. CF entry is unchanged.",
+  "prompts": [
+    {
+      "index": 1,
+      "characters": 189,
+      "sentences": 1,
+      "text": "Write compare_repro.py CLI new-a/old-a/new-b/old-b/out; A uses cf_runs/{full,ppg}/seed_N/predictions.csv, B uses test_predictions.csv; verify CF IDs, labels, predictions and person metrics."
+    },
+    {
+      "index": 2,
+      "characters": 197,
+      "sentences": 1,
+      "text": "A uses y and branch_full/branch_no_force; B uses y_true and full/no_force, with CF/WF rows; compare CF only, all 1620 rows/seed, atol 1e-5, seed-first person metrics; return code in 25-line blocks."
+    }
+  ],
+  "reused_sources": [
+    "../wf_physics_only_2026-12-07/physics_only.py",
+    "../wf_physics_only_2026-12-07/physics_runner.py",
+    "../wf_r_only_2026-12-07/route_runner.py",
+    "../ppg_repro_lite/src/chapter5",
+    "../subject_bias_tracking_2026-12-07/replay_cf.py",
+    "../force_core_optimization_2026-12-07/run_mae_physics.py",
+    "../force_core_optimization_2026-12-07/mae_physics.py",
+    "../force_core_optimization_2026-12-07/native_core.py"
+  ]
+}

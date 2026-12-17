@@ -1,0 +1,87 @@
+{
+  "conversation": "https://chatgpt.com/c/6b0c6f3a-c15c-83ea-b289-02bb4d6ed4a6",
+  "date": "2026-12-17",
+  "method": "Chrome inline code copied to local files; prompts typed sequentially; no local files uploaded to ChatGPT",
+  "scope": "Portability, replay, tests and course adapters; original scientific implementations reused unchanged",
+  "prompts": [
+    {
+      "index": 1,
+      "characters": 190,
+      "text": "Write inline verify_manifest(study,root): hashes.json has inputs {key:{path,sha256}} and outputs {relative:sha256}. Remap legacy /project/ paths under root. Check containment and all hashes."
+    },
+    {
+      "index": 2,
+      "characters": 184,
+      "text": "Patch resolve_input: normalize backslashes and map any legacy prefix ending /project/ to root/project/, including D:/old/project/. Keep all hash checks. Return replacement code inline."
+    },
+    {
+      "index": 3,
+      "characters": 194,
+      "text": "Write inline src/__init__.py: ROOT=parents[1], add Python source directories under ROOT/project to sys.path, skipping caches. Set CPU thread envs to 1 and disable CUDA before scientific imports."
+    },
+    {
+      "index": 4,
+      "characters": 199,
+      "text": "Write inline replay(study,cfg,out,seeds,folds): use run_force_core loaders/folds, audit_mae_routes.restore/verify_replay and portable.verify_manifest(study,ROOT). Save predictions and macro MAE/RMSE."
+    },
+    {
+      "index": 5,
+      "characters": 200,
+      "text": "verify_replay(model,audit,data,te,saved_rows) returns (natural,neutral) dicts with y,r_corr,spo2_phys,delta. Read test_predictions.csv with round_trip. Replay full and no_force. Return corrected code."
+    },
+    {
+      "index": 6,
+      "characters": 189,
+      "text": "Write inline setup(study,config,root): resolve datasets.cf paths via portable.resolve_input, load base data/splits and manifest. Return cfg,data,splits,manifest,selected with all full rows."
+    },
+    {
+      "index": 7,
+      "characters": 190,
+      "text": "Write execute(cfg): setup(ROOT/cfg['study'],ROOT/cfg['model_config'],ROOT), replay if comparison, then run_gate via gate_main.make_opener/patch_open_fold and load_index(cfg). Use cfg limits."
+    },
+    {
+      "index": 8,
+      "characters": 187,
+      "text": "Patch execute: main creates out, so allow it; return (run_gate result,False) for the measure wrapper. Remap model_cfg['trainer'] via portable.resolve_input before replay. Keep all checks."
+    },
+    {
+      "index": 9,
+      "characters": 179,
+      "text": "Show import replacements for src/run.py using current_setup.setup, current_replay.replay, portable and gate_main. Prepend ROOT/src after source discovery. Return inline code only."
+    },
+    {
+      "index": 10,
+      "characters": 200,
+      "text": "Write pytest tests for portable path escape/hash tampering and current replay with seed 2026/fold 1. Check 339 parameters, zero residual and no_force invariance. Remap trainer paths. Inline code only."
+    },
+    {
+      "index": 11,
+      "characters": 196,
+      "text": "Patch test context to read study and model_config from ROOT/config/cpu.yaml, without env vars. Patch bootstrap.py's final Next command to python -m src.run --config config/smoke.yaml --device cpu."
+    },
+    {
+      "index": 12,
+      "characters": 163,
+      "text": "Use json.loads for the JSON configs. Write src/retrain.py to run ROOT/project/force_core_optimization_2026-12-07/run_mae_physics.py via runpy, preserving CLI args."
+    }
+  ],
+  "exceptions": [
+    {
+      "prompt": 5,
+      "reason": "Four sentences, exceeding the three-sentence limit"
+    },
+    {
+      "prompt": 10,
+      "reason": "Four sentences, exceeding the three-sentence limit"
+    }
+  ],
+  "files": [
+    "src\\portable.py",
+    "src\\current_setup.py",
+    "src\\current_replay.py",
+    "src\\retrain.py",
+    "src\\run.py",
+    "tests\\test_current_replay.py",
+    "tests\\test_portable.py"
+  ]
+}

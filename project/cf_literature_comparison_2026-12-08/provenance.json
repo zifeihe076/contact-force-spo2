@@ -1,0 +1,51 @@
+{
+  "local_date": "2026-12-08",
+  "source": "Chrome ChatGPT coding conversation",
+  "url": "https://chatgpt.com/c/6b0c6f3a-c15c-83ea-b289-02bb4d6ed4a6",
+  "prompts": [
+    {
+      "index": 1,
+      "characters": 192,
+      "text": "Write compact prepare_cf.py --npz --out. NPZ has red_segments,ir_segments,fs,Sub,SpO2_mean; require 1620x1250 and 9 subjects. Reuse lit_features.features per 5s row, preserving IDs and labels."
+    },
+    {
+      "index": 2,
+      "characters": 198,
+      "text": "Write adapt_cf.py --prior --out. Copy train_lit.py to train_cf.py and audit_compare.py to audit_cf.py, replacing only 85. with 90. for CF bounds. Assert replacements and record source/output hashes."
+    },
+    {
+      "index": 3,
+      "characters": 173,
+      "text": "Write unittest tests for adapt_cf: only 85. to 90. changes, source unchanged, missing bound rejected. Also test CF clip bounds 90-100, preserving raw predictions. No pytest."
+    },
+    {
+      "index": 4,
+      "characters": 177,
+      "text": "The clipping test raises KeyError: common. predict_partition requires data[\"common\"][idx].all(). Give the replacement test method with a valid boolean mask. Keep the assertions."
+    }
+  ],
+  "prompt_input": "Character-by-character pressSequentially, chunks of 25",
+  "max_characters": 200,
+  "max_sentences": 3,
+  "english_only": true,
+  "local_uploads": [],
+  "code_downloads": [],
+  "code_transfer": "Code editors copied with Ctrl+A/C, then saved locally using apply_patch",
+  "new_code": [
+    "prepare_cf.py",
+    "adapt_cf.py",
+    "test_adapt_cf.py"
+  ],
+  "generated_derivatives": [
+    "code/train_cf.py",
+    "code/audit_cf.py"
+  ],
+  "reused_unchanged": [
+    "../wf_literature_comparison_2026-12-08/lit_features.py",
+    "../wf_literature_comparison_2026-12-08/compare_lit.py",
+    "../wf_literature_comparison_2026-12-08/test_lit_features.py",
+    "../wf_literature_comparison_2026-12-08/test_train_lit.py",
+    "../wf_literature_comparison_2026-12-08/test_lit_comparison.py"
+  ],
+  "local_test_fix": "The clipping-test fixture initially omitted common. Chrome supplied the boolean mask addition. Production training code was unchanged."
+}

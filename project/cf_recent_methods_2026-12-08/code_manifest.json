@@ -1,0 +1,62 @@
+[
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\merge_recent.py",
+    "sha256": "9CB742D602653B2FCDA775D566B96B09D62936C591319B31DE7F4566CCEFC434",
+    "bytes": 8623
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\plot_recent.py",
+    "sha256": "36A52927F4E08657C651FC944E79FB83F8AE6649FE2E9AF481EF656F30A454BF",
+    "bytes": 3612
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\recent_data.py",
+    "sha256": "2A92CFA56D9809DAE2EF2577F159D48F5A9A342E8095A0B7D6DB2A61E82FDE81",
+    "bytes": 1696
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\recent_features.py",
+    "sha256": "69CA00A19872064C9A509813AEA3BADD4709959A3D5F438462834614E910B0F3",
+    "bytes": 4060
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\recent_fit.py",
+    "sha256": "57B120B3D02F42478D529B833A25ED35997C2474D9D23BB928B2EE09C2A81B4B",
+    "bytes": 5196
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\recent_gpr.py",
+    "sha256": "D0B1FD9892689E040B38A7A5980D442E4BE27CE1DDE0A9AA637B1B2E122D9B60",
+    "bytes": 3306
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\recent_models.py",
+    "sha256": "7E58F9BF9497BABD07F3F9DB90A3C78FFADF6FC64DA4719D02C0A65D587256EE",
+    "bytes": 2230
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\recent_run.py",
+    "sha256": "0199EA0469D8ADC3CCFA5CBF20107B7C7E6F53A8B34B5E09143B111A47729708",
+    "bytes": 12746
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\run_gpr.py",
+    "sha256": "56B0782FBC6BDB2E3AE1E9255317E29B52EB76A52AB40DE2185FCA86EBA8144B",
+    "bytes": 7037
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\smoke_recent.py",
+    "sha256": "2EA5EA0725EB5C7B07E3105F3050ABA763524519196AC345E276F5A34DF579BC",
+    "bytes": 4173
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\test_merge_recent.py",
+    "sha256": "1C15559BAE71F68D81C854BAD1047519E29859ED3077EFE3F9E003AA8C7172D3",
+    "bytes": 6511
+  },
+  {
+    "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\test_recent.py",
+    "sha256": "CC5A78631BB1B66A917DF92021A34EEC61BF07BC6AB51C7F59CC2A03D8D9F1AC",
+    "bytes": 7448
+  }
+]

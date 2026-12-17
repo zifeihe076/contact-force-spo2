@@ -1,0 +1,7 @@
+{
+  "cf_physics_only_reproduction_2026-12-13\\mae_aligned\\test_predictions.csv": "46a2061431ad64e1b1b77b7ba88901041466d4427de1b3c81f457aa288061cdc",
+  "cf_physics_only_reproduction_2026-12-13\\mae_aligned\\macro_metrics.csv": "f972dab832beedaa13cabb84760ae728995923c23367ab23d10328708a1b7cb0",
+  "cf_main_model_2026-12-13\\gate\\task_metrics.csv": "3c4b23f43e49d964d820f41ca5d54624a345a102678ac9d15ada8a6c6ff8948e",
+  "poster_main_physics_2026-12-13\\tables\\accuracy_comparison.csv": "21c5159fff84c3e989253e3df8654f8f21dd892659d03090aabd331328ba33ba",
+  "poster_main_physics_2026-12-13\\tables\\ablation_comparison.csv": "4d20e4aa6caa107e1b578784f168ffb33c79ec410c48686b2f809d481b75618c"
+}

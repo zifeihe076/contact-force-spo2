@@ -1,0 +1,253 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs,tabularx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref,tikz,caption,titlesec,indentfirst,balance,stfloats,needspace}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\hypersetup{hidelinks,pdftitle={Physics-guided contact-force correction for static SpO2 estimation},pdfauthor={Zifei He}}
+\definecolor{navy}{HTML}{172D45}
+\definecolor{blue}{HTML}{4477AA}
+\definecolor{teal}{HTML}{166B67}
+\setlength{\columnsep}{20pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\dbltopfraction}{.75}
+\renewcommand{\textfraction}{.15}
+\renewcommand{\floatpagefraction}{.80}
+\renewcommand{\dblfloatpagefraction}{.80}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt,hypcap=false,justification=raggedright,singlelinecheck=false}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing{\section}{0pt}{7pt}{3pt}
+\titlespacing{\subsection}{0pt}{5pt}{2pt}
+\newcommand{\spo}{SpO$_2$}
+\newcommand{\chart}[4]{\begin{figure*}[t]\centering\includegraphics[width=#2\textwidth]{#1}\caption{#3}\label{#4}\end{figure*}}
+\begin{document}
+\twocolumn[
+\begin{center}
+{\large\bfseries Physics-guided contact-force correction for static \spo{} estimation}\par
+\vspace{3pt}
+Zifei He\par
+\textit{Department of Electrical and Computer Engineering, Rutgers University}
+\end{center}
+\noindent\textbf{Abstract.} A force-conditioned optical-ratio correction achieves MAE 0.4229 \spo{} percentage points on 1,620 windows from nine participants under leave-one-subject-out evaluation. MAE decreases 17.6\% against matched no-force and 13.7\% against force-only MLP, with gains in all participants. RMSE and force-dependent bias do not improve uniformly. Missing-force injection verifies output deferral. The evidence is limited to static, highly stable contact and narrow reference saturation.
+
+]
+
+\section{Introduction}
+Wearable pulse oximetry uses red and infrared light \cite{allen,nitzan,lee}. Contact force can disturb optical coupling and local vascular conditions without changing systemic oxygenation.
+
+We test whether force improves held-out-participant prediction when confined to optical-ratio correction. A 339-parameter model, contribution controls and output checks evaluate predictive compensation under static, highly stable contact, without claiming physiological causal identification.
+
+\section{Related Work}
+\textbf{What is measured?} Hemoglobin carries oxygen in blood. Functional arterial saturation is the fraction present as oxygenated hemoglobin (HbO$_2$), rather than deoxygenated hemoglobin (Hb) \cite{nitzan}. For concentrations $C_{\rm HbO_2}$ and $C_{\rm Hb}$,
+\begin{equation}
+s=\frac{C_{\rm HbO_2}}{C_{\rm HbO_2}+C_{\rm Hb}},\qquad S_{\rm aO_2}=100s\ (\%).\label{eq:saturation}
+\end{equation}
+Pulse oximetry reports a noninvasive estimate, \spo{}, of this arterial quantity. Red and infrared absorption differ between Hb and HbO$_2$, making their relative optical responses informative about saturation \cite{nitzan}.
+
+\textbf{How does PPG encode it?} Reflectance photoplethysmography (PPG) uses light sources and a detector on the same skin surface. Returning light varies with arterial blood volume during each heartbeat \cite{allen,lee}. Figure~\ref{fig:ppg_principle} separates pulse height AC from mean intensity DC, which includes nonpulsatile tissue and blood contributions.
+
+\textbf{From two channels to \spo{}.} AC/DC normalizes pulse height by its background. The ratio $R$ then compares normalized red and infrared pulses. A conventional local calibration uses $\widehat{\mathrm{SpO_2}}=\beta_0-mR$, with $m>0$ and parameters fitted against reference saturation \cite{nitzan,ogawa}. Normalization reduces multiplicative gain effects, while scattering and unequal paths require calibration \cite{oshina}. Contact can shift $R$ without a true saturation change \cite{berwal,charlton}. Section~3.1 derives this mechanism. Our model uses a learned bounded calibration.
+
+\textbf{Contact and learning methods.} Force/pressure studies report PPG changes \cite{teng,sirkia,may,lambert}, motivating force regulation \cite{sim}. Force differs from pressure without known contact area.
+
+Optical comparators include AC/DC SVR \cite{ogawa}, spectral/RMS methods \cite{badiola}, GPR \cite{shuzan} and waveform networks \cite{samavati}. Related work includes explainable prediction \cite{zhong} and our controlled-force study \cite{he}.
+
+Our theory-guided design \cite{karpatne} corrects an optical intermediate. It is distinct from differential-equation PINNs \cite{raissi}.
+
+\input{ppg_principle.tex}
+
+\section{Method}
+The estimator corrects the optical ratio using measured force, then maps it to saturation (Fig.~\ref{fig:model}).
+\begin{figure*}[t]
+\input{report_model.tex}
+\end{figure*}
+
+\subsection{Derivation of the contact-force effect}
+\textbf{Optical attenuation.} Under an effective-path Beer--Lambert approximation \cite{oshina,nitzan}, wavelength $\lambda\in\{\mathrm{red},\mathrm{IR}\}$, incident intensity $I_{0,\lambda}$, coupling factor $k_\lambda(F)>0$, and path $L_\lambda(t,F)$ give
+\begin{equation}
+\begin{aligned}
+I_\lambda(t,F)&=I_{0,\lambda}k_\lambda(F)e^{-\mu_\lambda L_\lambda(t,F)},\\
+\mu_\lambda&=C\big[(1-s)\epsilon_{\lambda,\mathrm{Hb}}+s\epsilon_{\lambda,\mathrm{HbO_2}}\big].
+\end{aligned}\label{eq:attenuation}
+\end{equation}
+Here $s=C_{\mathrm{HbO_2}}/(C_{\mathrm{Hb}}+C_{\mathrm{HbO_2}})$ is arterial saturation ($100s$ in percent), $C$ total hemoglobin concentration, and $\epsilon$ the natural-log absorption coefficient per concentration. We hold $s$, $C$ and source intensity fixed. Force-dependent coupling, deformation and pulse-volume effects enter through $k_\lambda$ and the effective path. This idealization allows local perfusion changes \cite{teng,sirkia,may}.
+
+\textbf{From path modulation to AC/DC.} Write $L_\lambda=L_{0,\lambda}(F)+\delta L_\lambda(t,F)$, with zero-mean modulation and symmetric extrema $\delta L_\lambda=\pm\Delta L_\lambda(F)$. Define $B_\lambda=I_{0,\lambda}k_\lambda e^{-\mu_\lambda L_{0,\lambda}}$ and $u_\lambda=\mu_\lambda\Delta L_\lambda>0$. The optical maximum occurs at the shorter path, so
+\begin{align}
+I_{\lambda,\max}&=B_\lambda e^{u_\lambda},\qquad I_{\lambda,\min}=B_\lambda e^{-u_\lambda},\\
+\mathrm{AC}_\lambda&=I_{\lambda,\max}-I_{\lambda,\min}=2B_\lambda\sinh u_\lambda,\\
+\mathrm{DC}_\lambda&=\langle I_\lambda\rangle_t\simeq B_\lambda,\label{eq:optics}\\
+q_\lambda(F)&=\frac{\mathrm{AC}_\lambda}{\mathrm{DC}_\lambda}\simeq2\sinh u_\lambda\notag\\
+&\simeq2\mu_\lambda\Delta L_\lambda(F),\qquad |u_\lambda|\ll1.\label{eq:acdc}
+\end{align}
+Neglecting second-order pulse terms gives $\mathrm{DC}_\lambda\simeq B_\lambda$. Force can alter both AC and DC, but their common background cancels. Wavelength-dependent pulse changes remain in
+\begin{equation}
+\begin{aligned}
+R(F)&=\frac{q_{\rm red}(F)}{q_{\rm IR}(F)}\simeq\frac{\mu_{\rm red}}{\mu_{\rm IR}}\frac{\Delta L_{\rm red}(F)}{\Delta L_{\rm IR}(F)},\\
+\frac{d\log R}{dF}&\simeq\frac{d\log\Delta L_{\rm red}}{dF}-\frac{d\log\Delta L_{\rm IR}}{dF}.
+\end{aligned}\label{eq:forceR}
+\end{equation}
+\textbf{Propagation to saturation error.} For conventional calibration $\hat S_{\rm lin}(F)=\beta_0-mR(F)$, $m>0$, define $e(F)=\hat S_{\rm lin}(F)-S_{\rm ref}$. At fixed reference saturation and reference contact $F_0$,
+\begin{equation}
+\begin{aligned}
+e(F)-e(F_0)&=-m\big[R(F)-R(F_0)\big],\\
+\frac{de}{dF}&=-m\frac{dR}{dF}.
+\end{aligned}\label{eq:force_error}
+\end{equation}
+The pathway $F\to\Delta L_\lambda\to\mathrm{AC}/\mathrm{DC}\to R\to\hat S$ motivates force-conditioned $R$ correction before nonlinear calibration, without prescribing a universal effect sign or magnitude.
+
+\subsection{Signal processing and correction model}
+Every five-second window contains 1,250 samples per channel at 250 Hz. A fourth-order 0.5--5 Hz Butterworth filter is applied with zero phase within each window. Peaks and valleys are detected separately, with a minimum same-type spacing of about 0.25 s. AC is mean peak minus mean valley, with peak-to-peak fallback if either set is empty. DC is the unfiltered channel mean. All original windows are retained.
+\begin{equation}
+q_\lambda=\frac{\mathrm{AC}_\lambda}{|\mathrm{DC}_\lambda|+\varepsilon},\quad
+R=\frac{q_{\rm red}}{q_{\rm IR}+\varepsilon},\quad\varepsilon=10^{-8}.
+\end{equation}
+The numerical offset prevents zero denominators. Only $R$ and exported segment-level force $F$ (N) affect prediction.
+
+Training-only means and standard deviations standardize the correction inputs $(z_R,z_F)$. A 2-16-16-1 MLP with ReLU hidden layers produces
+\begin{align}
+\Delta R&=g_\theta(z_R,z_F),\qquad R_c=R+\Delta R,\\
+\hat S&=90+10\sigma[-(aR_c+b)],\label{eq:map}\\
+a&=\operatorname{softplus}(a_{\rm raw})+10^{-6}>0.
+\end{align}
+The raw-$R$ shortcut is not standardized. The model has 339 trainable parameters, including $a$ and $b$, and no output residual. Equation~\ref{eq:map} decreases with $R_c$ and restricts finite predictions to 90--100\%. It need not decrease with raw $R$, since $g_\theta$ also depends on $R$. No physiological target independently supervises $R_c$.
+
+\subsection{Training objective}
+For participant-balanced weights $w_i$ summing to one, the objective is
+\begin{align}
+\mathcal L_{\rm data}&=\sum_i w_i\ell_\tau(\hat S_i-y_i),\\
+\mathcal L_F&=\sum_i w_i\left[\frac{R_c(R_i,F_i)-R_c(R_i,F_{\rm ref})}{s_R}\right]^2,\\
+\mathcal L&=\mathcal L_{\rm data}+\eta\mathcal L_F.\label{eq:loss}
+\end{align}
+Here $\ell_\tau(e)$ is SmoothL1, equal to $e^2/(2\tau)$ for $|e|<\tau$ and $|e|-\tau/2$ otherwise. Reference force $F_{\rm ref}$ is the participant-weighted training mean, and $s_R$ is the weighted training standard deviation with a $10^{-6}$ floor. The penalty softly shrinks force-dependent correction changes. It is not exact reference-force anchoring.
+
+Training uses CPU AdamW (learning rate 0.003, weight decay 0.001), gradient clipping at 5, a 240-epoch cap and patience 25. There is one update per epoch for 30 epochs, then two, capped at 450 updates. Calibration is initialized from the training-label median.
+
+\subsection{Verified prediction policy}
+The input check verifies identity, hashes, positive finite optical evidence and force within training support. The model check verifies checkpoint, dataset, split and normalization consistency. Both checks and a finite 90--100\% prediction are required for release. Failures defer output. Authenticated-cache restoration may recover original evidence before repeating all checks. Reference labels never control release.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[height=3.6cm]{acquisition_photo.png}
+\captionof{figure}{Actuator-controlled wrist contact and fingertip reference oximetry during static recording.}
+\label{fig:acquisition}
+\end{figure}
+\begin{figure*}[b]
+\centering\includegraphics[width=.98\textwidth]{cf_accuracy.pdf}\caption{Optical-method comparison on all 1,620 held-out windows. Black outlines mark the proposed model. Blue denotes MAE and orange RMSE. These are adaptations, not original-publication scores.}\label{fig:accuracy}
+\end{figure*}
+% replaced accuracy float
+\chart{cf_ablation.pdf}{.98}{Contribution controls and constants, with identical test coverage. No-force retains the architecture. Force MLP is standalone. Constants use outer-training labels only.}{fig:controls}
+
+\section{Experimental Setup}
+\subsection{Dataset and acquisition}
+The self-collected CF-controlled dataset contains nine participants and 1,620 five-second windows. Fifteen nominal force levels span 0.2--3.0 N in 0.2 N increments, each contributing 108 windows across participants. Reflective wrist red/IR PPG is paired with finger-oximeter reference values concentrated at 95--97\% (Fig.~\ref{fig:acquisition}). Highly stable force describes the controlled acquisition protocol. Exported scalar forces do not quantify within-window variability.
+
+
+\subsection{Comparators and validation}
+Optical-only adaptations comprise AC/DC SVR \cite{ogawa}, FFT/RMS kNN \cite{badiola}, feature GPR \cite{shuzan}, and DCT/FCN \cite{samavati}. SVR uses four AC/DC inputs. kNN uses spectral/RMS ratios. GPR uses 82 optical descriptors with training-only selection. DCT/FCN use two-channel five-second waveforms resampled to 30 Hz, adapting the source study's input design. Their evaluated outputs use the common 90--100\% bounds.
+
+The matched no-force control retains the adopted architecture but substitutes training-mean force during fitting and inference. Its force-penalty candidates are effectively duplicates. A standalone force-only MLP has no correction or physical branch. Training-mean and training-median constants contextualize the narrow label range. These controls share test windows, but the force-only model is not capacity- or objective-matched.
+
+Nine outer LOSO folds each hold out one participant. Three inner participant-disjoint groups select hyperparameters using training data only. The adopted model tests $\tau\in\{0.1,0.5\}$ and $\eta\in\{0,0.1\}$, selecting on equal-participant validation MAE with seed 2026. Outer refits use the median inner best epoch. Seeds 2027 and 2028 reuse the selected settings and duration.
+
+Optical adaptations and the frozen force-only control use their declared four-candidate budgets, with differing objectives and grids. Deterministic methods are fitted once per fold. Thus equal test coverage does not imply identical optimization across families.
+
+\chart{cf_person_errors.pdf}{.98}{Participant-level errors of the proposed 339-parameter correction-only model and matched no-force control. Each bar averages three separately scored seeds. Units are \spo{} percentage points.}{fig:subjects}
+\chart{cf_force_errors.pdf}{.98}{MAE and signed bias by contact force. Bias is prediction minus reference. Metrics are averaged over seeds within participant, then equally over participants. All 15 force levels are retained without smoothing.}{fig:force}
+
+\section{Results}
+For each participant and neural seed, we compute MAE and RMSE in \spo{} percentage points (pp). Seed metrics are averaged within participant, followed by an equal-participant mean. Predictions are not averaged before scoring. Paired intervals use 10,000 participant-bootstrap resamples after seed averaging and are exploratory following prior model development.
+
+\subsection{Accuracy against optical-only adaptations}
+The proposed model achieves MAE 0.4229 pp versus 0.4963--0.5236 pp for the five optical adaptations (Fig.~\ref{fig:accuracy}). The reduction against the strongest optical MAE control, AC/DC SVR, is 14.8\%. However, proposed RMSE is 0.6005 pp, above the optical range of 0.5395--0.5965 pp. The advantage is therefore in MAE, not uniform accuracy across metrics.
+
+
+\subsection{Contribution controls}
+Matched no-force MAE is 0.5134 pp versus 0.4229 pp with measured force, a 17.6\% reduction (Fig.~\ref{fig:controls}). The paired MAE gain is 0.0904 pp [95\% interval: 0.0663, 0.1078]. RMSE also decreases, from 0.6217 to 0.6005 pp. This is the principal architecture-matched evidence for measured-force contribution.
+
+Against force-only MLP, MAE decreases from 0.4901 to 0.4229 pp (13.7\%), with paired gain 0.0672 pp [0.0572, 0.0745]. Force-only RMSE is lower at 0.5301 pp. Mean and median constants achieve MAE 0.5281 and 0.5111 pp. These results support joint optical/force information, without isolating an independent accuracy advantage of the physical parameterization.
+
+\subsection{Participant consistency}
+All nine participants have lower seed-averaged MAE than both the matched no-force and force-only controls. Figure~\ref{fig:subjects} shows the architecture-matched comparison. RMSE improves in seven of nine participants against no-force. The cohort-level improvement therefore extends across participants for MAE, while squared-error gains are less uniform. Three seeds per participant do not increase the participant sample size.
+
+
+\Needspace{11\baselineskip}
+\subsection{Force-dependent behavior}
+The proposed model lowers MAE at 10 of 15 force levels (Fig.~\ref{fig:force}). The benefit is particularly pronounced in the higher-force region of 2.0--2.4 N: MAE decreases from 0.5991 to 0.2787 pp at 2.0 N, from 0.5323 to 0.1894 pp at 2.2 N, and from 0.5860 to 0.2053 pp at 2.4 N. These correspond to reductions of 53.5\%, 64.4\% and 65.0\%, respectively. Each level contains the same nine participants and 108 windows.
+
+The gain does not increase monotonically with force. At 1.8 N, MAE is higher with correction (0.4940 versus 0.3996 pp), while the improvement at 3.0 N is modest (0.8357 versus 0.8736 pp). The signed-bias span remains larger with correction (1.2237 versus 0.8837 pp), and bias reaches +0.7297 pp at 3.0 N. The marked benefit at 2.0--2.4 N therefore coexists with remaining high-force errors.
+
+\begin{center}\begin{minipage}{\linewidth}
+\centering
+\small
+\captionof{table}{Selected force-level errors (pp). Figure~\ref{fig:force} includes every level.}
+\begin{tabular}{lrr}
+\toprule
+Force & Proposed MAE & No-force MAE\\
+\midrule
+0.2 N & 0.0626 & 0.2572\\
+1.8 N & 0.4940 & 0.3996\\
+2.2 N & 0.1894 & 0.5323\\
+3.0 N & 0.8357 & 0.8736\\
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+
+\subsection{Error distribution}
+The absolute-error CDF (Fig.~\ref{fig:cdf}) places more proposed-model mass at low errors over much of the distribution. Its extreme tail is not uniformly improved. This complements the MAE/RMSE trade-off. Each participant-seed partition has equal total CDF weight, and every test window remains included.
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\linewidth]{cf_error_cdf.pdf}
+\captionof{figure}{Equal-participant, equal-seed absolute-error CDF from frozen predictions. No trimming or ensemble scoring is applied.}
+\label{fig:cdf}
+\end{figure}
+
+
+\subsection{Output checks and failure injection}
+All 27 main checkpoints were replayed with registered hashes and fold-specific normalization. In gate-only mode, all 4,860 clean attempts release and every missing-force attempt defers (Fig.~\ref{fig:gate}). Authenticated restoration releases all missing-force cases after fresh checks. A model-hash mismatch remains deferred with repair enabled.
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=\linewidth]{cf_gate_decisions.pdf}
+\captionof{figure}{Scripted policy replay. Each condition contains the same 1,620 held-out windows across three seeds. Missing-force repair restores known original evidence, rather than estimating unmeasured force.}
+\label{fig:gate}
+\end{figure}
+
+These counts concern software handling of invalid evidence, not independent acquisitions or physiological accuracy. Further archived injections cover nonfinite/nonpositive features, force outside support, source mismatch, unknown identity and checker exceptions. Task-pooled gate metrics are kept separate from the scientific participant-macro results.
+
+\section{Discussion}
+The strongest supported result is improved held-out-participant average absolute error when measured force enters the explicit correction stage. The force-only comparison further indicates useful optical information beyond force alone. The architecture specifies where force acts, but $R_c$ has no independent physiological reference and is not proven to be a force-free optical quantity.
+
+The small cohort and narrow saturation range limit interpretation. Training constants are competitive, and exported force-label profiles match across participants. Consequently, LOSO does not eliminate force-correlated label structure. A broader experiment crossing force with independently varying saturation is needed to distinguish optical compensation from this confound.
+
+Future validation should prospectively freeze the method, vary saturation independently of force, and record raw force variability and reference timing. Dynamic wear, hypoxia and broader populations are outside the demonstrated scope. Numerical range checks and hash verification also do not make an estimate clinically valid.
+
+\Needspace{9\baselineskip}
+\section{Conclusion}
+A compact force-dependent $R$ correction improves LOSO MAE to 0.4229 pp, reducing error by 17.6\% against matched no-force and 13.7\% against force-only MLP. All nine participants improve MAE in both contrasts. The evidence supports average-error reduction under static, highly stable controlled contact, with narrow reference saturation. It does not establish all-metric superiority, global force-drift suppression or physiological causal identification.
+
+\subsection*{Appendix A: Reproducibility evidence}
+The adopted study retains exact subject assignments, selected parameters, fold normalization, 27 main and 27 no-force checkpoints, and 9,720 held-out model-seed-window predictions. Its saved replay audit verifies all 54 checkpoints. An independent historical comparison reports zero maximum prediction difference. Accuracy tables and all six result plots use these frozen outputs or the declared archived controls. No training or sample selection was changed to prepare this report.
+
+\balance
+Training and replay were executed on CPU. Scientific artifacts are recorded under \path{cf_physics_only_reproduction_2026-12-13}, with output-check traces under \path{cf_main_model_2026-12-13}. Source/data hashes, configurations and plot inputs identify the measured runs. A consolidated end-to-end runtime and peak-memory benchmark is not reported for this adopted-model path. The project repository is \url{https://github.com/zifeihe076/contact-force-spo2}. Reproduction of this version requires its corresponding frozen model and feature artifacts.
+
+\input{report_references.tex}
+
+\end{document}

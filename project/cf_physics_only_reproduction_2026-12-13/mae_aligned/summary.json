@@ -1,0 +1,62 @@
+{
+  "status": "pass",
+  "architecture": "physics_only",
+  "n_parameters": 339,
+  "modes": [
+    "full",
+    "no_force"
+  ],
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "tuning_seed": 2026,
+  "split_seed": 2026,
+  "smooth_l1_betas": [
+    0.1,
+    0.5
+  ],
+  "force_regs": [
+    0.0,
+    0.1
+  ],
+  "grid_size": 4,
+  "n_inner_fits": 216,
+  "n_refits": 54,
+  "n_checkpoints_replayed": 54,
+  "retuned_later_seeds": false,
+  "refit_epoch_rule": "median_inner_best_epoch",
+  "selection_metric": "equal_person_validation_MAE",
+  "tie_break": "lowest_grid_index",
+  "epoch_budgets": {
+    "wf": 150,
+    "cf": 240
+  },
+  "step_budgets": {
+    "wf": 270,
+    "cf": 450
+  },
+  "warmup": 30,
+  "patience": 25,
+  "optimizer": "AdamW",
+  "lr": 0.003,
+  "weight_decay": 0.001,
+  "grad_clip_norm": 5.0,
+  "output_residual": false,
+  "full_training_rows_saved": false,
+  "train_test_neutral_replay_verified": true,
+  "centered_RMSE_diagnostic_only": true,
+  "neutral_predictions_diagnostic_only": true,
+  "table_counts": {
+    "test_predictions": 9720,
+    "training_person_metrics": 864,
+    "tuning_results": 72,
+    "tuning_inner_person_metrics": 576,
+    "selected_params": 54,
+    "replay_audit": 54,
+    "subject_metrics": 108,
+    "seed_averaged_subject_metrics": 36,
+    "macro_metrics": 4
+  }
+}

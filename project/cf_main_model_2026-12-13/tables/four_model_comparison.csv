@@ -1,0 +1,5 @@
+"model_id","model","MAE","RMSE","n_subjects","n_rows","source"
+"round3/full","Proposed physics-only","0.42292530232496223","0.60052452561631509","9","1620","Fresh reproduced and exactly matched to history"
+"round3/no_force","Matched no-force","0.51336459407099977","0.6216688798844926","9","1620","Fresh reproduced and exactly matched to history"
+"control/force_mlp","Force-only MLP","0.49009395185185167","0.53010901624908635","9","1620","Frozen verified control"
+"control/full","Original Full","0.42629302530864188","0.51224487626744442","9","1620","Frozen verified control"

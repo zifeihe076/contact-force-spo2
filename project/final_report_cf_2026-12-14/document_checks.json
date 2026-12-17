@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "body_pages": 6,
+  "reference_pages": 1,
+  "total_pages": 6,
+  "figures": 9,
+  "references": 19,
+  "english_only": true,
+  "within_page_bounds": true,
+  "source_hashes_unchanged": true,
+  "overleaf": "https://www.overleaf.com/project/6b206bc2fedf56a7b5c72635",
+  "main_document": "report.tex"
+}

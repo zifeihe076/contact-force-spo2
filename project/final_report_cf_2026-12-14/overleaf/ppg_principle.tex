@@ -1,0 +1,48 @@
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1mm,y=1mm,font=\fontsize{7}{8}\selectfont,
+  flow/.style={-{Stealth[length=1.4mm]},draw=navy,line width=.45pt},
+  dimension/.style={{Stealth[length=1.1mm]}-{Stealth[length=1.1mm]},line width=.4pt},
+  formula/.style={draw=navy,rounded corners=.6mm,line width=.4pt,
+    fill=blue!4,minimum height=10mm,inner sep=1mm,align=center}]
+\path[use as bounding box] (0,-.2) rectangle (86.2,46);
+% Two illustrative pulse trains have zero-mean modulation around DC.
+\foreach \offset/\amplitude/\ink/\channel in {33/2.0/red!65!black/Red,19/1.4/blue/Infrared}{
+  \begin{scope}[yshift=\offset mm]
+    \node[anchor=west] at (12,11) {\channel\ PPG};
+    \draw[gray!65,line width=.35pt] (8,0)--(38,0);
+    \node[anchor=east] at (7,0) {0};
+    \draw[gray!70,dashed,line width=.35pt] (8,5)--(39,5);
+    \draw[draw=\ink,line width=.8pt]
+      plot[domain=0:2,samples=161,smooth]
+      ({14+11.5*\x},{5+\amplitude*(sin(360*\x)+.25*sin(720*\x))});
+    \draw[dimension,draw=navy] (10,0)--(10,5);
+    \node[anchor=east] at (9,2.5) {DC};
+    \draw[dimension,draw=\ink]
+      (39,{5-1.100918*\amplitude})--(39,{5+1.100918*\amplitude});
+    \node at (39,9.3) {AC};
+  \end{scope}
+}
+\node[formula,minimum width=35mm] (qred) at (66.5,38)
+  {$\displaystyle q_{\rm red}=\frac{\mathrm{AC}_{\rm red}}{\mathrm{DC}_{\rm red}}$};
+\node[formula,minimum width=35mm] (qir) at (66.5,24)
+  {$\displaystyle q_{\rm IR}=\frac{\mathrm{AC}_{\rm IR}}{\mathrm{DC}_{\rm IR}}$};
+\draw[flow] (42,38)--(qred.west);
+\draw[flow] (42,24)--(qir.west);
+\node at (20,16.6) {Time};
+\draw[flow] (25,16.6)--(35,16.6);
+\node[formula,minimum width=36mm,minimum height=11mm] (ratio) at (22,5.5)
+  {$\displaystyle R=\frac{q_{\rm red}}{q_{\rm IR}}$};
+\node[formula,minimum width=35mm,minimum height=11mm] (sat) at (66.5,5.5)
+  {Calibration\\$\widehat{\mathrm{SpO_2}}=\beta_0-mR$};
+\draw[draw=navy,line width=.45pt] (qred.east)--(86,38)--(86,14)--(22,14);
+\draw[draw=navy,line width=.45pt] (qir.south)--(66.5,14);
+\fill[navy] (66.5,14) circle[radius=.5mm];
+\draw[flow] (22,14)--(ratio.north);
+\draw[flow] (ratio.east)--(sat.west);
+\end{tikzpicture}
+\captionof{figure}{PPG schematic (arbitrary units). AC: peak-to-valley amplitude. DC: mean intensity above zero. Calibration parameters are fitted to reference saturation.}
+\label{fig:ppg_principle}
+\end{minipage}
+\end{center}

@@ -1,0 +1,111 @@
+{
+  "status": "pass",
+  "dataset": "cf",
+  "n_rows": 1620,
+  "n_subjects": 9,
+  "n_models": 9,
+  "n_common_rows": 1620,
+  "complete_common_support": true,
+  "seeds_preserved": true,
+  "seeds_per_model": {
+    "DCT": 3,
+    "FCN": 3,
+    "GPR_2023": 1,
+    "branch_full": 3,
+    "branch_no_force": 3,
+    "constant_mean": 3,
+    "constant_median": 3,
+    "force_mlp": 3,
+    "plain_mlp": 3
+  },
+  "row_subject_label_parity_verified": true,
+  "matched_row_support_verified": true,
+  "saved_metric_parity_verified": true,
+  "n_rejected_control_raw": 9720,
+  "control_raw_rejection_rule": "clip_raw_not_equal_to_saved_y_hat",
+  "saved_outputs_modified": false,
+  "clipping_bounds": [
+    90.0,
+    100.0
+  ],
+  "seed_aggregation": "metric_mean_across_seeds",
+  "person_aggregation": "equal_subject_mean",
+  "baseline": "branch_full",
+  "bootstrap_repeats": 10000,
+  "bootstrap_seed": 2026,
+  "bootstrap_unit": "subject",
+  "stored_gain": "Full_error_minus_comparator_error",
+  "plotted_gain": "comparator_error_minus_Full_error",
+  "positive_plotted_gain": "Full_better",
+  "model_refitting_performed": false,
+  "inputs": {
+    "npz": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_progress_review\\prepared\\cf_features.npz",
+      "sha256": "9fb6c5e14f2479c073df32ab3eb1ccaef2fa9d19174f6657e6f6b7a993424c87"
+    },
+    "merger": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\merge_recent.py",
+      "sha256": "9cb742d602653b2fcda775d566b96b09d62936c591319b31de7f4566ccefc434"
+    },
+    "comparator": {
+      "path": "D:\\COURSE WORK\\MML\\project\\wf_literature_comparison_2026-12-08\\compare_lit.py",
+      "sha256": "b174b472110e5916e1d58c79f79d1abdde435e441a42aeeedb0bb59202a59102"
+    },
+    "auditor": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\code\\audit_cf.py",
+      "sha256": "b2ce711f66ccc82f44b5f696157179d4fed12e512794acf6062b42d52a90bb8e"
+    },
+    "FCN_metrics": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\runs\\FCN\\seed_averaged_subject_metrics.csv",
+      "sha256": "b549a40a5465723d2debbaff92ddf528646be61ca6345c65f3ba3aef6cc1dd1a"
+    },
+    "DCT_metrics": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\runs\\DCT\\seed_averaged_subject_metrics.csv",
+      "sha256": "ad5423c651c66104f799b88a006ced7741618245a397b028250c4c75d7d30da7"
+    },
+    "GPR_2023_metrics": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\runs\\GPR\\test_person_metrics.csv",
+      "sha256": "61c733e78211b268c147ab43947fd251f5d4838fa202783bc69a8541d3dbfb48"
+    },
+    "controls_metrics": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_progress_review\\experiments\\comparison\\seed_averaged_subject_metrics.csv",
+      "sha256": "f5a15db4c0a9a2d287a5fdd39728dda415e98b031cccba97381e3d405b123970"
+    },
+    "FCN_predictions": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\runs\\FCN\\predictions.csv",
+      "sha256": "7913ede4b4a3bbd69ecca24005d0e54349d08682983fbe653312c352a0346a5e"
+    },
+    "DCT_predictions": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\runs\\DCT\\predictions.csv",
+      "sha256": "17661d5d70b6bff83b947347d975da6c4d2caba4986775d2704269b6ff132db1"
+    },
+    "GPR_2023_predictions": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_recent_methods_2026-12-08\\runs\\GPR\\predictions.csv",
+      "sha256": "c6537ec278c7336ee6af885290a33ae400558d7f33b511a487cf2c2070d1d9db"
+    },
+    "controls_predictions": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_progress_review\\experiments\\comparison\\predictions.csv",
+      "sha256": "d423e867ca07043ba3a6ef070825601c798090d853a339705812677f2151b6ce"
+    }
+  },
+  "outputs": {
+    "macro_metrics.csv": "39c4d64194d4d2c8c2bdc84a8616cf70812212c9f5d654bcdcd17ba5a94ea185",
+    "matched_predictions.csv": "32483008d4c0b36ec13168873520dee2da4bcebeef48a48e5f8ee4c8194a1c06",
+    "model_comparison.csv": "3e0d793acd78f9c9d9a0d68edb4e4aaf56676148b575956d29179c904665f205",
+    "model_comparison.pdf": "8d785635cf8c5c8dfbe0ea5dda432c5274127b3e63f89880b1e76091b82747b0",
+    "model_comparison.png": "9cbbadadefa070583526f4bc03f17541f68b993a7a70d1a6472b055d48f784af",
+    "native_support_pooled_metrics.csv": "68fece5278e805552cf5acf014b0bb595d41017fc2509462ac0097fc8b9189e8",
+    "original_person_metrics.csv": "0098295bb79840e6a18a00ef0e41942c2e7aeba26e09fa30823bdf3ca61b0f9a",
+    "paired_bootstrap.csv": "06d714160355e084b722fcabfb9447052e889cac9912cef6a3100c7c7f71e594",
+    "paired_bootstrap.pdf": "0a6548adf34c26ba60c7375a4c44b6fcc74ca23d56ca1515b2ae020c852c0353",
+    "paired_bootstrap.png": "63cd9aeb15b6880e000e23269ba63aa3f44737c6196d2eec17947a1dc8089e1e",
+    "paired_person_gains.csv": "213ccb318312173e8f800b4d6644f38004e4b7668ef00915ef24b232129d1c9b",
+    "person_seed_metrics.csv": "8aa2c447f6efb4f3c34501fdade0d8e41392e93b9d560275e0883fc62569e952",
+    "pooled_metrics.csv": "4cf846d8b8568fb08acf14004986c24c3bce16f83602096a495c441aaf93d7f3",
+    "pooled_seed_metrics.csv": "68fece5278e805552cf5acf014b0bb595d41017fc2509462ac0097fc8b9189e8",
+    "predictions.csv": "32483008d4c0b36ec13168873520dee2da4bcebeef48a48e5f8ee4c8194a1c06",
+    "rejected_control_raw.csv": "e1e22b589bc881e5ab8fa912dbd2ee1e5205a780aa5452dbc4fe8194b211513a",
+    "row_coverage.csv": "5a4369bddafb95ceb152ee1324832e7622538608159bf3fb1d28f09f194a50d9",
+    "seed_averaged_subject_metrics.csv": "9e0d8412c476fabf55d55eb884c7759a3079364f4f9e63eba314dc8202ad7240"
+  }
+}

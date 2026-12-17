@@ -1,0 +1,218 @@
+{
+  "status": "pass",
+  "models": [
+    "SVR_ACDC",
+    "kNN_FFT_RMS",
+    "OLS_FFT_RMS",
+    "OLS_R_linear",
+    "OLS_R_quadratic"
+  ],
+  "feature_names": {
+    "SVR_ACDC": [
+      "ACir",
+      "DCir",
+      "ACred",
+      "DCred"
+    ],
+    "kNN_FFT_RMS": [
+      "R_fft",
+      "AC_RMS_ratio"
+    ],
+    "OLS_FFT_RMS": [
+      "R_fft",
+      "AC_RMS_ratio"
+    ],
+    "OLS_R_linear": [
+      "R_fft"
+    ],
+    "OLS_R_quadratic": [
+      "R_fft",
+      "R_fft_squared"
+    ]
+  },
+  "parameter_grids": {
+    "SVR_ACDC": [
+      {
+        "C": 1.0,
+        "gamma": "scale"
+      },
+      {
+        "C": 1.0,
+        "gamma": 0.1
+      },
+      {
+        "C": 10.0,
+        "gamma": "scale"
+      },
+      {
+        "C": 10.0,
+        "gamma": 0.1
+      }
+    ],
+    "kNN_FFT_RMS": [
+      {
+        "n_neighbors": 15
+      },
+      {
+        "n_neighbors": 31
+      },
+      {
+        "n_neighbors": 63
+      },
+      {
+        "n_neighbors": 127
+      }
+    ],
+    "OLS_FFT_RMS": [
+      {}
+    ],
+    "OLS_R_linear": [
+      {}
+    ],
+    "OLS_R_quadratic": [
+      {}
+    ]
+  },
+  "n_original_rows": 1620,
+  "n_common_valid_rows": 1620,
+  "n_invalid_rows": 0,
+  "common_coverage": 1.0,
+  "n_subjects": 9,
+  "n_outer_folds": 9,
+  "n_inner_folds_per_outer": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "n_saved_models": 45,
+  "n_candidate_evaluations": 99,
+  "n_inner_fits": 297,
+  "frozen_outer_LOSO_verified": true,
+  "frozen_inner_roles_verified": true,
+  "split_subject_disjointness_verified": true,
+  "split_regeneration_performed": false,
+  "common_feature_support_verified": true,
+  "scaler_train_only_verified": true,
+  "hyperparameter_selection": "inner_validation_only",
+  "validation_score": "person_macro_MAE_plus_RMSE",
+  "inner_aggregation": "validation_person_count_weighted",
+  "three_inner_folds_verified": true,
+  "inner_validation_subject_disjointness_verified": true,
+  "inner_validation_row_coverage_verified": true,
+  "R_only_control_source": "R_fft",
+  "R_only_control_degrees": [
+    1,
+    2
+  ],
+  "test_aggregation": "equal_person_mean",
+  "train_aggregation": "fold_mean_per_person_then_person_mean",
+  "svr_epsilon": 0.05,
+  "knn_weights": "distance",
+  "knn_distance": "euclidean",
+  "prediction_clipping": true,
+  "prediction_bounds": [
+    90.0,
+    100.0
+  ],
+  "raw_predictions_retained": true,
+  "validation_uses_clipped_predictions": true,
+  "subject_balanced_models": [
+    "SVR_ACDC",
+    "OLS_FFT_RMS",
+    "OLS_R_linear",
+    "OLS_R_quadratic"
+  ],
+  "sample_weight_definition": "N/(S*n_subject)",
+  "scaler_subject_weighted": false,
+  "row_id_fallback": "arange_if_missing",
+  "invalid_feature_imputation": false,
+  "invalid_prediction_representation": "NaN",
+  "all_original_test_ids_preserved": true,
+  "test_labels_used_for_selection": false,
+  "model_serialization_replay_verified": true,
+  "original_inputs_modified": false,
+  "inputs": {
+    "npz": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_progress_review\\prepared\\cf_features.npz",
+      "sha256": "9fb6c5e14f2479c073df32ab3eb1ccaef2fa9d19174f6657e6f6b7a993424c87"
+    },
+    "features": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\prepared\\lit_features.csv",
+      "sha256": "93eeda93cae9f028d137895577bfcb15a7053ebfa9c00df0e1b944495c499d38"
+    },
+    "splits": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_progress_review\\experiments\\comparison\\reference_fold_assignments.csv",
+      "sha256": "9c2d5a2b53c70d9e4e521ccaeb72d9dc1d07d802c794c6d66224cef214b0a78b"
+    },
+    "trainer": {
+      "path": "D:\\COURSE WORK\\MML\\project\\cf_literature_comparison_2026-12-08\\code\\train_cf.py",
+      "sha256": "1fc438306cb65f010077ed960ebf2a9e6d427220ff81ea7f238dda766d74c484"
+    }
+  },
+  "outputs": {
+    "candidate_scores.csv": "46c52167241a26de9170c315f515f4668dedef46eb44313df73a520d0139fba9",
+    "inner_diagnostics.csv": "97942fd0845cbd127d7bc213e21049796f2252fbdc42f2460cea54bda70de4b2",
+    "model_comparison.csv": "e2fdfe604696097fa1549bff50de856e1502e44bfdb960a05de9dc8615d7bf24",
+    "model_index.csv": "51a47e26f4a5cacd9386e83cf75b6942118c58166ff2d4773e3627bd9384d204",
+    "models\\kNN_FFT_RMS\\fold_1.joblib": "0e55975ee0c74115eda2f43d215c595108b9dcfcdff4e62e91ea1acad94b7026",
+    "models\\kNN_FFT_RMS\\fold_2.joblib": "2829838a78b90b660bc7528142231b9bf826eebeb1abcdd71fba103b63ae388c",
+    "models\\kNN_FFT_RMS\\fold_3.joblib": "13e6af4306d5d93d53dfa992a66a1f44e4e1ad76d476c7c319b489b51a5231b1",
+    "models\\kNN_FFT_RMS\\fold_4.joblib": "8da868a4ad47a23f26cfeba56791962cf4f85c14a9930547ee1c5a11519ff61c",
+    "models\\kNN_FFT_RMS\\fold_5.joblib": "01944b1ff2a72d96442519b01a9bd87a448cea293684d8db17353b950acafd23",
+    "models\\kNN_FFT_RMS\\fold_6.joblib": "75437c7aaea8fd5cf06f933bc4afe5e83b75fc0bceea1ccad56d282cd557b8f5",
+    "models\\kNN_FFT_RMS\\fold_7.joblib": "4e81e29475ffd6d9e7772995db477bea3c998b9b284b972f9e0c25cffea8be62",
+    "models\\kNN_FFT_RMS\\fold_8.joblib": "16256d7cdb5b7755a88313f25cffc30248d451a4a3785cf576f62f9de0c611dd",
+    "models\\kNN_FFT_RMS\\fold_9.joblib": "2b54daa9cc0c851bc81d04460c54b5bf79263a73c004d252f90ea18f50cb5a91",
+    "models\\OLS_FFT_RMS\\fold_1.joblib": "fa768612a0f17df9a3ee8018340ff48d6b54a37c0b9e759696255380aabec706",
+    "models\\OLS_FFT_RMS\\fold_2.joblib": "d5a11eed15d561d62da27eb5b686f3d46813616d093c20a595b823412ad656e3",
+    "models\\OLS_FFT_RMS\\fold_3.joblib": "33c5d1dfbff1904b6245c4a327b901004e0d91f6e2bcdf0313d879e3f2868861",
+    "models\\OLS_FFT_RMS\\fold_4.joblib": "0d685470269ec27c11fd277531e48418ed3ba4a713bfc861a6bb2ce09319a9ad",
+    "models\\OLS_FFT_RMS\\fold_5.joblib": "23ec8cd358b54f1ec454beb99f7d27a71ed1e1db526dc4ba07d88d589445ded0",
+    "models\\OLS_FFT_RMS\\fold_6.joblib": "52b572e57c459e287a9c23c00514ce1329090087747d082eea504f5858f34120",
+    "models\\OLS_FFT_RMS\\fold_7.joblib": "7eda79209a98561523565c8b136d09ed8d70a1e7a02e939af8b700fd408b18dc",
+    "models\\OLS_FFT_RMS\\fold_8.joblib": "8a303979bf70f0b254b707d8f01a7cab01a6c10b6bff4cfd7fdd60190067d722",
+    "models\\OLS_FFT_RMS\\fold_9.joblib": "d9bde38b0f9439e9146037ed50ab83cd4ab35ede89786d771175918552763f6b",
+    "models\\OLS_R_linear\\fold_1.joblib": "008ba1c56c924def9f00565afc4a8ab2920d70403817f051c9797d871240aba6",
+    "models\\OLS_R_linear\\fold_2.joblib": "3c363cb494dcb84d9c893cfaf7bff3ecf9170cf9a36b340cd26d03ba684f055e",
+    "models\\OLS_R_linear\\fold_3.joblib": "8c8f634e3c876015565897f0444d80d6f9cbffe3e7a90b6387b975c7ccd58cd7",
+    "models\\OLS_R_linear\\fold_4.joblib": "96ac411ec65752b07585495857cf6f9873154a9666ba763d47036a059d898409",
+    "models\\OLS_R_linear\\fold_5.joblib": "325e0ca907657e10aff5d1250d90a7e9332bce4eb29fcae342de01a9f52ec500",
+    "models\\OLS_R_linear\\fold_6.joblib": "86431fb01d87eea74913e98d9c3f3f6da816c9e2d94d58a973aeb67ef0eb0663",
+    "models\\OLS_R_linear\\fold_7.joblib": "e2f0269c4140e8854c8723057c884a896411fca1587cc56faf53b4d58d6708ec",
+    "models\\OLS_R_linear\\fold_8.joblib": "0eea362113551c3d16e3ba82ab4f4e46dad97fee9a723f98e56c77dad9666154",
+    "models\\OLS_R_linear\\fold_9.joblib": "2053967b8548b41f541817d184505fa03f5c4256f78556b0b3d4df9eefd124fa",
+    "models\\OLS_R_quadratic\\fold_1.joblib": "3bb73ba55c166f8a296ac5e41e2483c21bcf78ba10027231f5827b526af73128",
+    "models\\OLS_R_quadratic\\fold_2.joblib": "fa17d3e129307956dda974079909ce86837b826224b034ed6eb2e6650437d206",
+    "models\\OLS_R_quadratic\\fold_3.joblib": "d4a111eaa01b3a64eb953d22f9e161b8fff4bc29df7b481aafd3d2ccb3a58786",
+    "models\\OLS_R_quadratic\\fold_4.joblib": "438f1b4823ad24ba78544d2ce26bd8e30d479906e6da423863f333c56ee0ad32",
+    "models\\OLS_R_quadratic\\fold_5.joblib": "e9978c310958398cce33346109e664a8ed970265f1997419e86f67876c45fca3",
+    "models\\OLS_R_quadratic\\fold_6.joblib": "58757af85a05e0db6e01943a34924f1d6101cf08f03dcd173aed8e70b259d139",
+    "models\\OLS_R_quadratic\\fold_7.joblib": "05223c9a319cd226a33f71655c578165ff7ae25d9a62ca0505ce9790e64812f6",
+    "models\\OLS_R_quadratic\\fold_8.joblib": "2c91dbe947cf838467953530654bdeeaa0d9091b8a94deb8bd948fba6f864002",
+    "models\\OLS_R_quadratic\\fold_9.joblib": "c347d7ce3ee4147c3974f3083cf8a621aa2421f535981b6ee4bec116e93d336f",
+    "models\\SVR_ACDC\\fold_1.joblib": "5fe0f3d9508b4e6478a088b3b006d5f9c706f077131d0362881c8d1ebcef2134",
+    "models\\SVR_ACDC\\fold_2.joblib": "d503ec071058cecf90d521ecd0ece7e4fa1ecf56e232c782007010b71c0773f4",
+    "models\\SVR_ACDC\\fold_3.joblib": "e76edee43172488fa23995b5073822371867c9c4f79f5e55a4b082a1682472bc",
+    "models\\SVR_ACDC\\fold_4.joblib": "c7fec101f50db745b27b6193b9dd026ccf85254040a8fb9597316154b8768dee",
+    "models\\SVR_ACDC\\fold_5.joblib": "272cef007ece499cdc3bb322a6410f61dc48ba8ad057a5b6a8c40dc8e0ad5f9c",
+    "models\\SVR_ACDC\\fold_6.joblib": "07680ef94d3def8d4af8a422a7d868f19b794139cc2153a876036af086d7cffd",
+    "models\\SVR_ACDC\\fold_7.joblib": "4eeac87cfe2148e4a56d9e8bcf0929d6a8f97c248e9602aa2cfd0ffe5e71582e",
+    "models\\SVR_ACDC\\fold_8.joblib": "1e16d5fdedd3837e868c01a550182629a3e501329c8e176bd403c011ca3a0db6",
+    "models\\SVR_ACDC\\fold_9.joblib": "6c8a24c0d4d7f975b7c21407de74f5a4b793abe6214fa05da1020a80efdaf4fe",
+    "person_coverage.csv": "a5d2f86fb6561b02f6f14c612a269a9c67990b0a27298844a47c0043a07ee009",
+    "predictions.csv": "01454d3dbdcd41b40a3e5294dd2c2ac4c41b883a454ff332c5204c89ada852bc",
+    "row_coverage.csv": "c69f9e60443c68a71b226f20d63c4d209c7da99544b84f7f77eda803132ccd96",
+    "selected_candidates.csv": "c6a1079316d8e0b8ca5b642cac6c6fc54c687df3b5ebd7022162368465e61748",
+    "split_assignments.csv": "a8ae49d4b04b85a751953e878b9df09b4aa485441fd2d11d45239fa6574ea946",
+    "test_person_metrics.csv": "42991dff8e5d7932cfefee47c96ce212a72289673d4fafd23bfdc15f0f92bab0",
+    "train_fold_person_metrics.csv": "65bfd621d9e2953922ac24acec3aabef3ca86f5ce7647ec23d2b52b715204155",
+    "train_person_metrics.csv": "5e1965d892f8c9eb6d0a294719a15c49aa1859a3b317cc29e6e278476f7490eb",
+    "train_predictions.csv": "bdd9dbdeec48a82df2279639bbaafea7adcc4a7b33e1dacb3d316949fb82e47d"
+  }
+}

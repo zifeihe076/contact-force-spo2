@@ -27,6 +27,6 @@ def main():
     subprocess.run(command+['-r',str(ROOT/'requirements.lock.txt')],check=True)
     subprocess.run([str(python),'-m','pip','check'],check=True)
     print('Environment ready:',python)
-    print('Next:',python,ROOT/'pipeline.py','--out',ROOT/'my_run','--jobs','2')
+    print("Next: python -m src.run --config config/smoke.yaml --device cpu")
 
 if __name__=='__main__':main()

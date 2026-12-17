@@ -1,0 +1,4 @@
+key,label,MAE,RMSE,reference,source,relative_MAE_reduction
+proposed,Proposed,0.4229253023249622,0.6005245256163151,,cf_physics_only_reproduction_2026-12-13/mae_aligned/macro_metrics.csv,0.0
+no_force,No force,0.5133645940709998,0.6216688798844926,,cf_physics_only_reproduction_2026-12-13/mae_aligned/macro_metrics.csv,0.17616971016417526
+force_mlp,Force MLP,0.4900939518518517,0.5301090162490864,,force_core_optimization_2026-12-07/all_comparison/macro_metrics.csv,0.13705259832954142
